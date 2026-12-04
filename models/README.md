@@ -1,5 +1,17 @@
 # Modelos 3D — Foco Digital
 
+## Hambúrguer artesanal em prato — nova demonstração
+
+- `burger-plated-realistic.glb`: modelo 3D leve com prato de cerâmica, brioche, carne grelhada irregular, queijo derretido, folhas de alface, tomate, gergelim, batatas fritas e migalhas.
+- `build_realistic_burger.py`: script para gerar novamente o modelo.
+- Peso aproximado: 1,09 MB.
+- Geometria procedural com variação de formas e cores por vértice; demonstração visual, não digitalização de um prato físico.
+
+## Hambúrguer anterior
+
+- `burger-with-fries.glb`: arquivo original de alta qualidade.
+- `burger-with-fries.webp.glb`: versão otimizada anterior, mantida para comparação/rollback.
+
 ## Milkshake Açaí Dutop
 
 - `milkshake_acai_dutop.glb`: modelo web e Android.
@@ -7,18 +19,6 @@
 - `milkshake_textures/`: texturas de chocolate/creme, copo, canudo e rótulo.
 - `build_milkshake.py`: script de geração procedural do modelo e exportação GLB/USDZ.
 
-O modelo é uma interpretação 3D feita a partir da fotografia fornecida: copo PET transparente e afunilado, tampa translúcida, canudo branco/vermelho, milkshake em camadas de chocolate e creme, condensação e rótulo AÇAÍ DUTOP. Dimensões aproximadas: 10 cm de diâmetro máximo e 21 cm de altura total com canudo. A textura do rótulo é uma reconstrução gráfica inspirada na foto, não uma reprodução vetorial exata da marca.
-
-## Hambúrguer com fritas — demonstração do cardápio
-
-- `burger-with-fries.glb`: arquivo original de alta qualidade, exportado pelo Blender.
-- `burger-with-fries.webp.glb`: versão otimizada usada no site.
-- `burger.glb` / `burger.usdz`: modelo anterior, mantido como alternativa.
-
-O hambúrguer original contém materiais PBR separados para pão tostado, molho, gergelim, tomate, queijo, batata, carne, miolo e alface. A versão otimizada mantém as malhas e texturas em 2048 px, convertidas para WebP e com remoção de dados não utilizados. O arquivo web passou de aproximadamente 21,05 MB para 432,6 KB (redução aproximada de 98%), sem simplificação da geometria.
-
-O site carrega o visualizador e o GLB somente quando a pessoa toca no botão de demonstração, reduzindo o peso inicial da página. O arquivo original continua disponível para futuras edições e reexportações.
-
 ## Observações comerciais
 
-O modelo é uma demonstração visual. Para um restaurante real, produzir o 3D a partir de fotos e medidas do prato servido, validar a aparência com o cliente e ajustar a escala antes da publicação. Não apresentar um modelo de demonstração como se fosse o prato real de um estabelecimento.
+O hambúrguer 3D é uma demonstração de conceito, não uma captura fotogramétrica de um prato real. Para entregar máxima fidelidade a um restaurante específico, o ideal é modelar o prato a partir de fotografias próprias (vários ângulos) e validar ingredientes, montagem, louça e apresentação com o estabelecimento.

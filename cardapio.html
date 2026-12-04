@@ -143,7 +143,7 @@
         <div class="demo-copy">
           <div class="eyebrow">Experimente agora</div>
           <h2>Não imagine.<br><span class="gradient">Explore.</span></h2>
-          <p>Gire o hambúrguer, aproxime e observe os detalhes. O modelo desta demonstração foi preparado com materiais PBR e texturas próprias para representar pão tostado, carne, queijo, tomate, alface e batatas.</p>
+          <p>Gire o hambúrguer, aproxime e observe os detalhes. O modelo desta demonstração foi reconstruído como um prato completo: pão brioche, carne grelhada, queijo derretido, folhas de alface, tomate, gergelim, batatas fritas e prato de cerâmica, com formas e variações menos uniformes.</p>
           <div class="demo-points">
             <div class="point"><b>01</b><span><strong>Gire em 360°.</strong> Veja o produto de vários ângulos.</span></div>
             <div class="point"><b>02</b><span><strong>Aproxime os detalhes.</strong> Explore camadas e ingredientes.</span></div>
@@ -210,8 +210,8 @@
       try {
         await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js');
         model = document.createElement('model-viewer');
-        model.setAttribute('src', 'models/burger-with-fries.webp.glb');
-        model.setAttribute('alt', 'Hambúrguer artesanal com queijo, tomate, alface e batatas fritas em modelo tridimensional');
+        model.setAttribute('src', 'models/burger-plated-realistic.glb');
+        model.setAttribute('alt', 'Hambúrguer artesanal montado em prato de cerâmica, com queijo derretido, alface, tomate, gergelim e batatas fritas, em modelo tridimensional');
         model.setAttribute('camera-controls', '');
         model.setAttribute('auto-rotate', '');
         model.setAttribute('rotation-per-second', '18deg');
@@ -219,8 +219,8 @@
         model.setAttribute('shadow-softness', '0.9');
         model.setAttribute('exposure', '1.05');
         model.setAttribute('environment-image', 'neutral');
-        model.setAttribute('camera-orbit', '0deg 72deg 78%');
-        model.setAttribute('camera-target', '0m 0.045m 0m');
+        model.setAttribute('camera-orbit', '25deg 68deg 92%');
+        model.setAttribute('camera-target', '0m 0.075m 0m');
         model.setAttribute('interaction-prompt', 'auto');
         model.setAttribute('loading', 'eager');
         model.setAttribute('reveal', 'auto');
@@ -232,7 +232,7 @@
         placeholder.replaceWith(model);
         reset.disabled = false;
         model.addEventListener('load', () => {
-          status.textContent = 'Modelo carregado. Arraste para girar; em celulares compatíveis, use “Ver na minha mesa”.';
+          status.textContent = 'Prato 3D carregado. Arraste para girar e observar o hambúrguer e os acompanhamentos; em celulares compatíveis, use “Ver na minha mesa”.';
         }, { once: true });
         model.addEventListener('error', () => {
           status.textContent = 'Não foi possível carregar o modelo. Atualize a página e tente novamente.';
@@ -255,7 +255,7 @@
 
     reset.addEventListener('click', () => {
       if (!model) return;
-      model.cameraOrbit = '0deg 72deg 78%';
+      model.cameraOrbit = '25deg 68deg 92%';
       model.fieldOfView = '30deg';
       model.jumpCameraToGoal();
       model.autoRotate = true;
