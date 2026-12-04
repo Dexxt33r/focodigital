@@ -1,16 +1,21 @@
 # Modelos 3D — Foco Digital
 
-## Hambúrguer artesanal em prato — nova demonstração
+## Hambúrguer escaneado por fotogrametria
 
-- `burger-plated-realistic.glb`: modelo 3D leve com prato de cerâmica, brioche, carne grelhada irregular, queijo derretido, folhas de alface, tomate, gergelim, batatas fritas e migalhas.
-- `build_realistic_burger.py`: script para gerar novamente o modelo.
-- Peso aproximado: 1,09 MB.
-- Geometria procedural com variação de formas e cores por vértice; demonstração visual, não digitalização de um prato físico.
+- `burger-photogrammetry.glb`: digitalização 3D do modelo Burger-Agisoft, otimizada para visualização web e realidade aumentada.
+- `burger-agisoft-original.glb`: arquivo original obtido da biblioteca paprika3D, preservado para reprocessamento.
+- `burger-photogrammetry-credit.txt`: autoria, origem e licença.
+- Origem: Burger-Agisoft, por derbyquad / Sketchfab.
+- Licença: Creative Commons Attribution 4.0 (CC BY 4.0).
+- 91.456 triângulos; textura fotográfica de 1024 px.
+- GLB publicado sem extensões obrigatórias, com textura PNG embutida para maior compatibilidade com AR nativo.
+- Escala física aplicada com base nos metadados do modelo.
 
-## Hambúrguer anterior
+O modelo é uma digitalização de um hambúrguer real, não uma malha criada por formas geométricas. Não inclui prato físico escaneado; é o alimento escaneado.
 
-- `burger-with-fries.glb`: arquivo original de alta qualidade.
-- `burger-with-fries.webp.glb`: versão otimizada anterior, mantida para comparação/rollback.
+## Hambúrguer procedural anterior
+
+- `burger-plated-realistic.glb` e `build_realistic_burger.py` permanecem como experimento anterior, não usados pelo cardápio.
 
 ## Milkshake Açaí Dutop
 
@@ -19,6 +24,7 @@
 - `milkshake_textures/`: texturas de chocolate/creme, copo, canudo e rótulo.
 - `build_milkshake.py`: script de geração procedural do modelo e exportação GLB/USDZ.
 
-## Observações comerciais
+## Licenciamento
 
-O hambúrguer 3D é uma demonstração de conceito, não uma captura fotogramétrica de um prato real. Para entregar máxima fidelidade a um restaurante específico, o ideal é modelar o prato a partir de fotografias próprias (vários ângulos) e validar ingredientes, montagem, louça e apresentação com o estabelecimento.
+O modelo escaneado é disponibilizado sob CC BY 4.0. Atribuição exigida:
+"Burger-Agisoft" by derbyquad — https://sketchfab.com/3d-models/8f4477d93fe84d4180260e7f45410aa4 — CC BY 4.0.

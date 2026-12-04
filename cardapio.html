@@ -143,7 +143,7 @@
         <div class="demo-copy">
           <div class="eyebrow">Experimente agora</div>
           <h2>Não imagine.<br><span class="gradient">Explore.</span></h2>
-          <p>Gire o hambúrguer, aproxime e observe os detalhes. O modelo desta demonstração foi reconstruído como um prato completo: pão brioche, carne grelhada, queijo derretido, folhas de alface, tomate, gergelim, batatas fritas e prato de cerâmica, com formas e variações menos uniformes.</p>
+          <p>Gire o hambúrguer, aproxime e observe os detalhes. Esta demonstração usa um hambúrguer digitalizado por fotogrametria, com textura fotográfica capturada do objeto real. Você pode girar e aproximar o modelo; em celulares compatíveis, também pode posicioná-lo no ambiente pela câmera.</p>
           <div class="demo-points">
             <div class="point"><b>01</b><span><strong>Gire em 360°.</strong> Veja o produto de vários ângulos.</span></div>
             <div class="point"><b>02</b><span><strong>Aproxime os detalhes.</strong> Explore camadas e ingredientes.</span></div>
@@ -154,7 +154,7 @@
         </div>
 
         <div class="viewer-card">
-          <div class="viewer-top"><strong>Brasa Burger · modelo 3D</strong><span class="meta">PBR · 360°</span></div>
+          <div class="viewer-top"><strong>Brasa Burger · modelo 3D</strong><span class="meta">FOTOGRAMETRIA · 360°</span></div>
           <div class="viewer-stage" id="viewerStage">
             <div class="viewer-placeholder" id="viewerPlaceholder">
               <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=78" alt="" loading="lazy" decoding="async">
@@ -168,6 +168,7 @@
             <a class="btn" href="https://wa.me/5535998444212?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20card%C3%A1pio%20digital%20com%203D%20para%20meu%20restaurante." target="_blank" rel="noopener">Quero no meu restaurante ↗</a>
           </div>
           <div class="status" id="arStatus" role="status" aria-live="polite">Toque em “Carregar experiência 3D” para iniciar a demonstração.</div>
+          <p style="margin:8px 8px 2px;color:#8290a4;font-size:.65rem;line-height:1.5">Modelo escaneado por Perspectiv · CC BY 4.0 · <a href="https://sketchfab.com/3d-models/8f4477d93fe84d4180260e7f45410aa4" target="_blank" rel="noopener" style="color:#a9caff;text-decoration:underline">ver origem do modelo</a>.</p>
         </div>
       </section>
 
@@ -195,7 +196,6 @@
   <script type="module">
     const loadButton = document.querySelector('#load3d');
     const placeholder = document.querySelector('#viewerPlaceholder');
-    const stage = document.querySelector('#viewerStage');
     const status = document.querySelector('#arStatus');
     const reset = document.querySelector('#reset3d');
     let model = null;
@@ -206,42 +206,61 @@
       loading = true;
       loadButton.disabled = true;
       loadButton.textContent = 'Preparando o modelo…';
-      status.textContent = 'Carregando a experiência 3D. Isso pode levar alguns segundos na primeira visita.';
+      status.textContent = 'Carregando o escaneamento 3D…';
       try {
-        await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js');
+        if (!customElements.get('model-viewer')) {
+          await import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js');
+        }
         model = document.createElement('model-viewer');
-        model.setAttribute('src', 'models/burger-plated-realistic.glb');
-        model.setAttribute('alt', 'Hambúrguer artesanal montado em prato de cerâmica, com queijo derretido, alface, tomate, gergelim e batatas fritas, em modelo tridimensional');
+        model.setAttribute('src', 'models/burger-photogrammetry.glb');
+        model.setAttribute('alt', 'Hambúrguer digitalizado por fotogrametria, com textura fotográfica real');
         model.setAttribute('camera-controls', '');
         model.setAttribute('auto-rotate', '');
-        model.setAttribute('rotation-per-second', '18deg');
-        model.setAttribute('shadow-intensity', '1.1');
-        model.setAttribute('shadow-softness', '0.9');
-        model.setAttribute('exposure', '1.05');
+        model.setAttribute('rotation-per-second', '12deg');
+        model.setAttribute('shadow-intensity', '1');
+        model.setAttribute('shadow-softness', '0.85');
+        model.setAttribute('exposure', '1.15');
+        model.setAttribute('tone-mapping', 'neutral');
         model.setAttribute('environment-image', 'neutral');
-        model.setAttribute('camera-orbit', '25deg 68deg 92%');
-        model.setAttribute('camera-target', '0m 0.075m 0m');
+        model.setAttribute('camera-orbit', '25deg 72deg auto');
+        model.setAttribute('field-of-view', '28deg');
+        model.setAttribute('camera-target', 'auto');
         model.setAttribute('interaction-prompt', 'auto');
         model.setAttribute('loading', 'eager');
         model.setAttribute('reveal', 'auto');
         model.setAttribute('ar', '');
-        model.setAttribute('ar-modes', 'webxr scene-viewer quick-look');
-        model.setAttribute('ar-scale', 'fixed');
+        model.setAttribute('ar-modes', 'scene-viewer quick-look webxr');
+        model.setAttribute('ar-scale', 'auto');
+        model.setAttribute('ar-placement', 'floor');
         model.setAttribute('touch-action', 'pan-y');
         model.innerHTML = '<button slot="ar-button" class="ar-launch">Ver na minha mesa ↗</button>';
         placeholder.replaceWith(model);
         reset.disabled = false;
         model.addEventListener('load', () => {
-          status.textContent = 'Prato 3D carregado. Arraste para girar e observar o hambúrguer e os acompanhamentos; em celulares compatíveis, use “Ver na minha mesa”.';
+          status.textContent = 'Escaneamento carregado. Arraste para girar e use dois dedos para aproximar. No celular, toque em “Ver na minha mesa” para abrir a câmera.';
         }, { once: true });
         model.addEventListener('error', () => {
-          status.textContent = 'Não foi possível carregar o modelo. Atualize a página e tente novamente.';
+          status.textContent = 'Falha ao carregar o arquivo 3D. Confira sua conexão e tente novamente.';
+          model.remove();
+          model = null;
+          loading = false;
+          reset.disabled = true;
+          const fallback = document.createElement('div');
+          fallback.className = 'viewer-placeholder';
+          fallback.innerHTML = '<h3>Não foi possível abrir o modelo</h3><p>Tente novamente. Se o problema continuar, atualize a página.</p><button class="btn primary" id="retry3d" type="button">Tentar novamente ↗</button>';
+          document.querySelector('#viewerStage').append(fallback);
+          fallback.querySelector('#retry3d').addEventListener('click', () => {
+            fallback.remove();
+            loadButton.disabled = false;
+            loadButton.textContent = 'Carregar experiência 3D ↗';
+            loadButton.click();
+          });
         });
         model.addEventListener('ar-status', event => {
           const messages = {
-            'session-started': 'Câmera aberta. Encontre uma superfície e posicione o produto.',
-            'object-placed': 'Produto posicionado. Você pode observar ao redor.',
-            'failed': 'A realidade aumentada não está disponível neste aparelho. O 3D continua funcionando na página.'
+            'session-started': 'Câmera aberta. Aponte para uma superfície plana.',
+            'object-placed': 'Modelo posicionado. Você pode caminhar ao redor dele.',
+            'failed': 'A câmera 3D não está disponível neste aparelho. O modelo continua disponível na visualização da página.'
           };
           if (messages[event.detail.status]) status.textContent = messages[event.detail.status];
         });
@@ -249,14 +268,15 @@
         loading = false;
         loadButton.disabled = false;
         loadButton.textContent = 'Tentar carregar novamente ↗';
-        status.textContent = 'Não foi possível iniciar o visualizador 3D. Verifique a conexão e tente novamente.';
+        status.textContent = 'Não foi possível iniciar o visualizador. Verifique a conexão e tente novamente.';
       }
     });
 
     reset.addEventListener('click', () => {
       if (!model) return;
-      model.cameraOrbit = '25deg 68deg 92%';
-      model.fieldOfView = '30deg';
+      model.cameraOrbit = '25deg 72deg auto';
+      model.cameraTarget = 'auto';
+      model.fieldOfView = '28deg';
       model.jumpCameraToGoal();
       model.autoRotate = true;
     });
