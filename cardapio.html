@@ -168,7 +168,7 @@
             <a class="btn" href="https://wa.me/5535998444212?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20card%C3%A1pio%20digital%20com%203D%20para%20meu%20restaurante." target="_blank" rel="noopener">Quero no meu restaurante ↗</a>
           </div>
           <div class="status" id="arStatus" role="status" aria-live="polite">Toque em “Carregar experiência 3D” para iniciar a demonstração.</div>
-          <p style="margin:8px 8px 2px;color:#8290a4;font-size:.65rem;line-height:1.5">Modelo escaneado por Perspectiv · CC BY 4.0 · <a href="https://sketchfab.com/3d-models/8f4477d93fe84d4180260e7f45410aa4" target="_blank" rel="noopener" style="color:#a9caff;text-decoration:underline">ver origem do modelo</a>.</p>
+          <p style="margin:8px 8px 2px;color:#8290a4;font-size:.65rem;line-height:1.5">Modelo escaneado por derbyquad · CC BY 4.0 · <a href="https://sketchfab.com/3d-models/8f4477d93fe84d4180260e7f45410aa4" target="_blank" rel="noopener" style="color:#a9caff;text-decoration:underline">ver origem do modelo</a>.</p>
         </div>
       </section>
 
@@ -222,7 +222,9 @@
         model.setAttribute('exposure', '1.15');
         model.setAttribute('tone-mapping', 'neutral');
         model.setAttribute('environment-image', 'neutral');
-        model.setAttribute('camera-orbit', '25deg 72deg auto');
+        // Mantém o hambúrguer na vertical, em vez de deixá-lo deitado.
+        model.setAttribute('orientation', '90deg 0deg 0deg');
+        model.setAttribute('camera-orbit', '0deg 75deg auto');
         model.setAttribute('field-of-view', '28deg');
         model.setAttribute('camera-target', 'auto');
         model.setAttribute('interaction-prompt', 'auto');
@@ -274,7 +276,8 @@
 
     reset.addEventListener('click', () => {
       if (!model) return;
-      model.cameraOrbit = '25deg 72deg auto';
+      model.orientation = '90deg 0deg 0deg';
+      model.cameraOrbit = '0deg 75deg auto';
       model.cameraTarget = 'auto';
       model.fieldOfView = '28deg';
       model.jumpCameraToGoal();
