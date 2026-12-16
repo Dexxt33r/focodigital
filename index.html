@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#07070d">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <title>Foco Digital | Soluções digitais, sistemas e tecnologia</title>
+    <title>Foco Digital | Presença digital, produção e inteligência artificial</title>
     <meta name="description" content="A Foco Digital desenvolve soluções digitais, sistemas, automações com IA, experiências interativas e presença digital para transformar operações e criar novas possibilidades.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Foco Digital | Soluções digitais, sistemas e tecnologia">
+    <meta property="og:title" content="Foco Digital | Presença digital, produção e inteligência artificial">
     <meta property="og:description" content="Sistemas, automação com IA, experiências digitais e soluções para conectar negócios ao futuro.">
     <meta property="og:url" content="https://focodigitall.vercel.app/">
     <meta name="robots" content="index, follow">
@@ -73,7 +73,7 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        #motionField {
+#view-marketing [data-motion-flow], #view-marketing #calculadora-ia, #view-marketing > section > .glass-panel { display:none !important; } #motionField {
             position: fixed;
             inset: 0;
             width: 100%;
@@ -410,9 +410,9 @@
 
         #view-home .mt-12 .glass-card { animation: page-arrive .8s cubic-bezier(.18,.72,.2,1) both; }
         #view-home .mt-12 .glass-card:nth-child(1) { animation-delay: .18s; }
-        #view-home .mt-12 .glass-card:nth-child(2) { animation-delay: .28s; }
+        #view-home .mt-12 .glass-card:nth-child(2) { display:none; animation-delay: .28s; }
         #view-home .mt-12 .glass-card:nth-child(3) { animation-delay: .38s; }
-        #view-home .mt-12 .glass-card:nth-child(4) { animation-delay: .48s; }
+        #view-home .mt-12 .glass-card:nth-child(4) { order:-1; grid-column:1 / -1; animation-delay: .18s; }
 
         @media (max-width: 1023px) {
             .focus-art { min-height: 350px; height: 72vw; max-height: 470px; }
@@ -798,15 +798,7 @@
             </a>
 
             <!-- MULTI-PAGE NAVIGATION (SWAP DE VISÕES) -->
-            <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-gray-300" aria-label="Navegação principal">
-                <button onclick="switchView('home')" id="nav-home" class="nav-link active">Início</button>
-                <button onclick="switchView('audiovisual')" id="nav-audiovisual" class="nav-link">Experiências visuais</button>
-                <button onclick="switchView('tecnologia')" id="nav-tecnologia" class="nav-link">Sistemas & soluções</button>
-                <button onclick="switchView('marketing')" id="nav-marketing" class="nav-link">Inteligência artificial</button>
-                <button onclick="switchView('social')" id="nav-social" class="nav-link">Presença digital</button>
-                <button onclick="switchView('equipe')" id="nav-equipe" class="nav-link">Como atuamos</button>
-                <a href="cardapio.html" class="nav-link">Card&#225;pio Digital &amp; 3D</a>
-            </nav>
+            <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-gray-300" aria-label="Navegação principal"><button onclick="switchView('home')" id="nav-home" class="nav-link active">Início</button><button onclick="switchView('social')" id="nav-social" class="nav-link font-black text-cantaloupe">Presença digital</button><button onclick="switchView('audiovisual')" id="nav-audiovisual" class="nav-link">Audiovisual & Motion</button><button onclick="switchView('marketing')" id="nav-marketing" class="nav-link">Automação & IA</button><button onclick="switchView('equipe')" id="nav-equipe" class="nav-link">Nossa equipe</button></nav>
 
             <!-- CONTATO DIRETO WHATSAPP -->
             <div class="flex items-center space-x-3">
@@ -826,15 +818,7 @@
     </div>
 
     <!-- MENU MOBILE FLUTUANTE -->
-    <div id="mobileMenu" class="hidden fixed top-20 inset-x-4 z-40 floating-nav-dock rounded-2xl p-6 space-y-3 lg:hidden">
-        <button onclick="switchView('home')" class="w-full text-left text-gray-200 hover:text-cantaloupe font-semibold text-sm py-2 border-b border-electric/10">Início</button>
-        <button onclick="switchView('audiovisual')" class="w-full text-left text-gray-200 hover:text-cantaloupe font-semibold text-sm py-2 border-b border-electric/10">Experiências visuais</button>
-        <button onclick="switchView('tecnologia')" class="w-full text-left text-gray-200 hover:text-cantaloupe font-semibold text-sm py-2 border-b border-electric/10">Sistemas & soluções</button>
-        <button onclick="switchView('marketing')" class="w-full text-left text-gray-200 hover:text-cantaloupe font-semibold text-sm py-2 border-b border-electric/10">Inteligência artificial</button>
-        <button onclick="switchView('social')" class="w-full text-left text-gray-200 hover:text-cantaloupe font-semibold text-sm py-2 border-b border-electric/10">Presença digital</button>
-        <button onclick="switchView('equipe')" class="w-full text-left text-gray-200 hover:text-cantaloupe font-semibold text-sm py-2">Como atuamos</button>
-        <a href="cardapio.html" class="block w-full text-left text-gray-200 hover:text-cantaloupe font-semibold text-sm py-2">Card&#225;pio Digital &amp; 3D &#8599;</a>
-    </div>
+    <div id="mobileMenu" class="hidden fixed top-20 inset-x-4 z-40 floating-nav-dock rounded-2xl p-6 space-y-3 lg:hidden"><button onclick="switchView('home')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Início</button><button onclick="switchView('social')" class="w-full text-left text-cantaloupe font-black text-sm py-2">Presença digital</button><button onclick="switchView('audiovisual')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Audiovisual & Motion</button><button onclick="switchView('marketing')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Automação & IA</button><button onclick="switchView('equipe')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Nossa equipe</button></div>
 
     <!-- CONTÉM TODAS AS PÁGINAS/VISÕES DO ECOSSISTEMA -->
     <main class="relative z-10 pt-32 pb-16 flex-grow">
@@ -848,16 +832,16 @@
                     <div class="hero-copy relative z-10">
                 
                 <div class="intro-reveal inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-gray-200 text-xs font-semibold uppercase tracking-wider mb-4 font-raleway">
-                    <span>TECNOLOGIA · CRIAÇÃO · INTELIGÊNCIA</span>
+                    <span>PRESENÇA · PRODUÇÃO · RECONHECIMENTO</span>
                 </div>
 
                 <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.02] tracking-tight max-w-4xl">
-                    Criamos soluções digitais. <span class="text-cantaloupe">Conectamos novas possibilidades.</span>
+                    Sua presença no digital <span class="text-cantaloupe">começa aqui.</span>
                 </h1>
 
                 <p class="intro-reveal max-w-2xl text-base sm:text-lg text-gray-300 mt-6 leading-relaxed font-normal">
                     
-                    Desenvolvemos sistemas, automações inteligentes, experiências digitais e soluções de comunicação que simplificam operações, aproximam pessoas e levam negócios a novos caminhos.
+                    A Foco Digital coloca sua história, seu conhecimento e sua imagem no mundo. Nossa equipe planeja, grava, produz, posiciona e desenvolve a estrutura para transformar presença em reconhecimento, conexões e oportunidades — enquanto dedicamos o trabalho e o tempo necessários para fazer isso acontecer.
                 
                 </p>
 
@@ -866,17 +850,14 @@
                        target="_blank"
                        rel="noopener noreferrer"
                        class="w-full sm:w-auto bg-cantaloupe hover:bg-orange-600 text-night font-inter font-black px-8 py-4 rounded-xl text-sm sm:text-base tracking-wide flex items-center justify-center space-x-3 transition-all">
-                        <span>DESENVOLVER UMA SOLUÇÃO</span>
+                        <span>QUERO CONSTRUIR MINHA PRESENÇA</span>
                         <i data-lucide="arrow-right" class="w-5 h-5"></i>
                     </a>
 
-                    <button onclick="switchView('audiovisual')" class="w-full sm:w-auto glass-panel hover:border-electric text-electric hover:text-white px-8 py-4 rounded-xl text-sm sm:text-base font-raleway font-bold transition-all">
-                        Explorar nossas soluções
+                    <button onclick="switchView('social')" class="w-full sm:w-auto glass-panel hover:border-electric text-electric hover:text-white px-8 py-4 rounded-xl text-sm sm:text-base font-raleway font-bold transition-all">
+                        Conhecer nossa estratégia
                     </button>
-                    <a href="cardapio.html" class="w-full sm:w-auto glass-panel hover:border-cantaloupe text-cantaloupe hover:text-white px-8 py-4 rounded-xl text-sm sm:text-base font-raleway font-bold transition-all text-center">
-                        Ver card&#225;pio digital + 3D &#8599;
-                    </a>
-                    </div>
+                     </div>
                     </div>
 
                     <div class="hero-art-col relative z-10" aria-hidden="true">
@@ -896,7 +877,7 @@
                 </div>
 
                 <!-- CARDS DE ENTRADA PARA PÁGINAS DEDICADAS -->
-                <div class="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 text-left">
+                <div class="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 text-left">
                     
                     <!-- CARD PÁGINA AUDIOVISUAL -->
                     <div class="glass-card p-8 rounded-3xl relative flex flex-col justify-between group">
@@ -904,14 +885,14 @@
                             <div class="w-12 h-12 rounded-2xl bg-cantaloupe/20 border border-cantaloupe flex items-center justify-center mb-6 text-cantaloupe shadow-glow-orange">
                                 <i data-lucide="video" class="w-6 h-6"></i>
                             </div>
-                            <h2 class="text-2xl font-raleway font-extrabold text-white mb-1">Experiências visuais</h2>
+                            <h2 class="text-2xl font-raleway font-extrabold text-white mb-1">Audiovisual & Motion</h2>
                             <p class="text-xs text-cantaloupe font-mono uppercase tracking-wider mb-4">Imagem, vídeo, 3D e experiências</p>
                             <p class="text-sm font-garamond text-gray-300 leading-relaxed mb-6">
-                                Fotografia e vídeos profissionais de produtos, ambientes e serviços para catálogos, sites e apresentações comerciais.
+                                Filmamos você, sua rotina, seu conhecimento e sua história. Criamos vídeos com direção, identidade e edição profissional para apresentar sua personalidade ao mundo e construir sua imagem digital.
                             </p>
                         </div>
                         <button onclick="switchView('audiovisual')" class="w-full py-3 px-4 rounded-xl bg-night border border-cantaloupe/40 hover:bg-cantaloupe text-cantaloupe hover:text-night font-inter font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2">
-                            <span>Explorar experiências visuais</span>
+                            <span>Conhecer a produção</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -971,26 +952,6 @@
                 </div>
 
                 <!-- DIFERENCIAL DIAGNÓSTICO COM COMBINAÇÕES DE FONTES -->
-                <!-- CARDAPIO DIGITAL: BENEFICIOS PARA RESTAURANTES -->
-                <section class="mt-16 lg:mt-20 glass-panel p-7 sm:p-10 lg:p-12 rounded-3xl border border-cantaloupe/30 text-left relative overflow-hidden">
-                    <div class="absolute -top-24 -right-20 w-72 h-72 rounded-full bg-cantaloupe/10 blur-3xl pointer-events-none"></div>
-                    <div class="relative grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-12 items-center">
-                        <div>
-                            <span class="text-xs font-raleway font-bold text-cantaloupe uppercase tracking-widest">Para restaurantes, bares e lanchonetes</span>
-                            <h2 class="text-3xl sm:text-4xl font-raleway font-black text-white mt-3 mb-5 leading-tight">Um card&#225;pio digital que valoriza cada prato — inclusive em 3D.</h2>
-                            <p class="text-base font-garamond text-gray-300 leading-relaxed mb-6">Seu cliente abre o menu pelo QR Code ou link, consulta fotos, ingredientes, adicionais e pre&#231;os. Nos pratos selecionados, pode explorar um modelo 3D e, em celulares compat&#237;veis, visualizar o produto na mesa. O fluxo de pedidos e as integra&#231;&#245;es com PDV ou cozinha s&#227;o definidos conforme a opera&#231;&#227;o.</p>
-                            <a href="cardapio.html" class="inline-flex items-center justify-center gap-3 px-6 py-4 rounded-xl bg-cantaloupe hover:bg-orange-600 text-night font-inter font-black text-sm transition-all shadow-glow-orange">EXPERIMENTAR O CARD&#193;PIO + 3D <i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="glass-card p-5 rounded-2xl border border-white/10"><div class="w-10 h-10 rounded-xl bg-cantaloupe/15 text-cantaloupe flex items-center justify-center mb-4"><i data-lucide="wallet" class="w-5 h-5"></i></div><h3 class="text-white font-raleway font-extrabold mb-2">Menos gasto recorrente</h3><p class="text-sm text-gray-300 leading-relaxed">Reduza a depend&#234;ncia de card&#225;pios impressos e os custos de reimprimir sempre que mudar um pre&#231;o, prato ou promo&#231;&#227;o.</p></div>
-                            <div class="glass-card p-5 rounded-2xl border border-white/10"><div class="w-10 h-10 rounded-xl bg-electric/15 text-electric flex items-center justify-center mb-4"><i data-lucide="clock-3" class="w-5 h-5"></i></div><h3 class="text-white font-raleway font-extrabold mb-2">Atendimento mais &#225;gil</h3><p class="text-sm text-gray-300 leading-relaxed">O cliente consulta o menu no pr&#243;prio celular, conhece as op&#231;&#245;es e pode chegar mais preparado para fazer o pedido.</p></div>
-                            <div class="glass-card p-5 rounded-2xl border border-white/10"><div class="w-10 h-10 rounded-xl bg-electric/15 text-electric flex items-center justify-center mb-4"><i data-lucide="users" class="w-5 h-5"></i></div><h3 class="text-white font-raleway font-extrabold mb-2">Equipe melhor aproveitada</h3><p class="text-sm text-gray-300 leading-relaxed">Gar&#231;ons podem dedicar menos tempo a levar e explicar card&#225;pios e mais aten&#231;&#227;o a orientar, acompanhar mesas e oferecer hospitalidade.</p></div>
-                            <div class="glass-card p-5 rounded-2xl border border-white/10"><div class="w-10 h-10 rounded-xl bg-cantaloupe/15 text-cantaloupe flex items-center justify-center mb-4"><i data-lucide="refresh-cw" class="w-5 h-5"></i></div><h3 class="text-white font-raleway font-extrabold mb-2">Atualiza&#231;&#227;o em minutos</h3><p class="text-sm text-gray-300 leading-relaxed">Altere produtos, disponibilidade, descri&#231;&#245;es e valores sem precisar produzir e distribuir novos menus impressos.</p></div>
-                            <div class="glass-card p-5 rounded-2xl border border-white/10"><div class="w-10 h-10 rounded-xl bg-cantaloupe/15 text-cantaloupe flex items-center justify-center mb-4"><i data-lucide="box" class="w-5 h-5"></i></div><h3 class="text-white font-raleway font-extrabold mb-2">Pratos em 3D</h3><p class="text-sm text-gray-300 leading-relaxed">Em itens selecionados, o cliente pode girar o prato e experimentar a visualiza&#231;&#227;o em realidade aumentada, quando o aparelho for compat&#237;vel.</p></div>
-                        </div>
-                    </div>
-                    <div class="relative mt-7 pt-6 border-t border-white/10 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"><i data-lucide="chef-hat" class="w-7 h-7 text-cantaloupe flex-shrink-0"></i><p class="text-sm text-gray-300 leading-relaxed"><strong class="text-white">A tecnologia apoia a equipe — não elimina o cuidado humano.</strong> O garçom continua essencial para receber bem, tirar dúvidas, servir os pratos e cuidar da experiência. O card&#225;pio digital ajuda a reduzir tarefas repetitivas para que o time foque no que realmente importa.</p></div>
-                </section>
 
                 <div class="mt-20 glass-panel p-8 sm:p-12 rounded-3xl border border-electric/30 text-left">
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
@@ -1051,9 +1012,7 @@
                     <h1 class="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight">
                         Audiovisual & <span class="text-cantaloupe">Motion 3D</span>
                     </h1>
-                    <p class="text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
-                        Produção de fotos, vídeos e motion para apresentar seus produtos com clareza e dar consistência à comunicação da sua marca.
-                    </p>
+                    <p class="text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">Nossa equipe cuida das filmagens, dire&#231;&#227;o, capta&#231;&#227;o, fotografia, edi&#231;&#227;o e motion. Voc&#234; participa, compartilha sua hist&#243;ria e exerce seu talento; n&#243;s transformamos isso em conte&#250;do profissional, pensado para aproximar voc&#234; das pessoas certas.</p>
                 </div>
 
                 <!-- PAINEL TÉCNICO AUDIOVISUAL & EQUALIZADOR -->
@@ -1068,8 +1027,8 @@
                                         <i data-lucide="clapperboard" class="w-5 h-5"></i>
                                     </div>
                                     <div>
-                                        <h3 class="text-white font-bold text-sm">Assista à Foco em movimento</h3>
-                                        <p class="text-[11px] text-gray-400">Motion 3D + automação em um só filme</p>
+                                        <h3 class="text-white font-bold text-sm">Sua história em movimento</h3>
+                                        <p class="text-[11px] text-gray-400">Direção · filmagem · edição · presença</p>
                                     </div>
                                 </div>
                                 <span class="text-[11px] text-gray-300 border border-white/10 rounded-full px-3 py-1">22,9 s</span>
@@ -1153,7 +1112,7 @@
                             <div class="p-5 sm:p-6">
                                 <div class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-electric"><i data-lucide="workflow" class="w-4 h-4"></i><span>Automação de ponta a ponta</span></div>
                                 <h3 class="text-xl font-bold text-white mt-2">Uma empresa inteira, conectada.</h3>
-                                <p class="text-sm text-gray-300 mt-2 leading-relaxed">Atendimento, consulta de estoque, PDV, pagamento e expedição em um fluxo demonstrativo. Integrações fiscais e operacionais dependem do sistema e do escopo de cada implantação.</p>
+                                <p class="text-sm text-gray-300 mt-2 leading-relaxed">A IA pode apoiar pesquisa de pautas, roteiros, cortes, legendas, organiza&#231;&#227;o de publica&#231;&#245;es, respostas e an&#225;lise de desempenho. A equipe usa esses recursos para ganhar consist&#234;ncia e dedicar mais tempo &#224; cria&#231;&#227;o e &#224; estrat&#233;gia.</p>
                             </div>
                         </article>
                         <article class="showcase-video rounded-3xl overflow-hidden">
@@ -1181,7 +1140,7 @@
         <!-- ========================================== -->
         <!-- PÁGINA 3: TECNOLOGIA, WEB & SISTEMAS PDV -->
         <!-- ========================================== -->
-        <div id="view-tecnologia" class="page-view">
+        <div id="view-tecnologia" class="page-view" style="display:none!important">
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 
                 <!-- HEADER DEDICADO -->
@@ -1361,24 +1320,24 @@
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-cantaloupe/40 bg-cantaloupe/10 text-cantaloupe text-xs font-bold uppercase tracking-widest mb-3">
                         <i data-lucide="workflow" class="w-3 h-3"></i>
-                        <span>Automação de processos</span>
+                        <span>Tecnologia a serviço do reconhecimento</span>
                     </div>
                     <h1 class="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight">
-                        Automação <span class="text-cantaloupe">e inteligência artificial</span>
+                        Automação <span class="text-cantaloupe">para ampliar sua presen&#231;a.</span>
                     </h1>
                     <p class="text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">
-                        Agentes de IA e integrações que conectam atendimento, vendas, estoque e operação em fluxos adequados à realidade de cada empresa.
+                        Usamos inteligência artificial e automações para acelerar a produção, organizar conteúdos, apoiar a distribuição, acompanhar interações e manter sua presença ativa. A tecnologia amplia o trabalho da nossa equipe e ajuda sua imagem a chegar mais longe.
                     </p>
                 </div>
 
-                <div data-motion-flow class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<section class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10"><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="lightbulb" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Pesquisa e ideias</h2><p class="text-sm text-gray-300 mt-2">Identificamos temas, perguntas e oportunidades de conte&#250;do ligados ao seu conhecimento e ao p&#250;blico que queremos alcan&#231;ar.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="wand-sparkles" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Produ&#231;&#227;o inteligente</h2><p class="text-sm text-gray-300 mt-2">A IA apoia roteiros, cortes, legendas, adapta&#231;&#245;es e organiza&#231;&#227;o. Nossa equipe revisa e mant&#233;m a identidade e a qualidade.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="chart-no-axes-combined" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Distribui&#231;&#227;o e aprendizado</h2><p class="text-sm text-gray-300 mt-2">Automatizamos tarefas de publica&#231;&#227;o e acompanhamento para aprender com os sinais do p&#250;blico e ajustar a estrat&#233;gia.</p></article></section><div class="glass-panel rounded-3xl border border-cantaloupe/30 p-8 mt-8"><h2 class="text-2xl font-black text-white">Tecnologia nos bastidores. Pessoas no centro.</h2><p class="text-sm text-gray-300 mt-3">A IA n&#227;o substitui sua personalidade nem garante fama. Ela ajuda nossa equipe a executar melhor, com consist&#234;ncia, velocidade e mais tempo dedicado &#224; estrat&#233;gia e &#224; cria&#231;&#227;o.</p></div>                <div data-motion-flow class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                     <div class="lg:col-span-5">
-                        <span class="text-xs font-bold text-electric uppercase tracking-widest">Agentes de IA para WhatsApp</span>
-                        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-5">Menos trabalho repetitivo. Mais pedidos atendidos, até fora do expediente.</h2>
+                        <span class="text-xs font-bold text-electric uppercase tracking-widest">IA para presença e crescimento</span>
+                        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-5">Mais consistência na produção. Mais tempo para criar. Mais presença no digital.</h2>
                         <p class="text-sm text-gray-300 leading-relaxed mb-6">
                             Um agente de IA pode assumir tarefas repetitivas, responder 24 horas por dia e atender várias conversas ao mesmo tempo. O escopo e o investimento dependem do volume e dos sistemas da empresa.
                         </p>
-                        <p class="text-sm text-gray-200 leading-relaxed mb-6"><strong class="text-cantaloupe">Atendimento rápido, sem perder oportunidades.</strong> Com integração autorizada, o agente consulta preços, estoque e pedidos no sistema da empresa.</p>
+                        <p class="text-sm text-gray-200 leading-relaxed mb-6"><strong class="text-cantaloupe">A tecnologia trabalha nos bastidores.</strong> Com integração autorizada, o agente consulta preços, estoque e pedidos no sistema da empresa.</p>
                         <div class="space-y-4 text-sm text-gray-200">
                             <div class="flex gap-3"><span class="text-cantaloupe font-bold">01</span><span><strong>PDV:</strong> consulta estoque e preço, registra o pedido e inicia cobrança por PIX ou link de pagamento.</span></div>
                             <div class="flex gap-3"><span class="text-electric font-bold">02</span><span><strong>Fiscal:</strong> após as validações da venda, solicita NFC-e pelo sistema fiscal autorizado da empresa.</span></div>
@@ -1458,19 +1417,11 @@
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="max-w-3xl mx-auto text-center mb-12">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-electric/35 bg-electric/10 text-blue-300 text-xs font-bold uppercase tracking-widest mb-4"><i data-lucide="sparkles" class="w-4 h-4"></i> Estratégia e posicionamento</div>
-                    <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight">Sua marca merece <span class="text-cantaloupe">ser reconhecida.</span></h1>
-                    <p class="text-gray-300 text-base mt-5 leading-relaxed">Construímos presença e autoridade digital para pessoas e empresas. Unimos posicionamento, conteúdo, comunicação e estratégia para ampliar o reconhecimento da sua marca e transformar visibilidade em oportunidades.</p>
+                    <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight">Seu nome pode <span class="text-cantaloupe">chegar mais longe.</span></h1>
+                    <p class="text-gray-300 text-base mt-5 leading-relaxed">A Foco Digital assume o trabalho de construir sua presença: nossa equipe pesquisa, planeja, grava, edita, publica, acompanha e ajusta. Você traz sua história, seu conhecimento e sua personalidade. Nós dedicamos estratégia, profissionais e tempo para transformar isso em visibilidade, reconhecimento e oportunidades.</p>
                 </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="fingerprint" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Posicionamento de marca</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Definição de identidade, diferenciais, mensagem e percepção que sua marca deseja construir.</p></article>
-                    <article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="megaphone" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Visibilidade e alcance</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Estratégias de conteúdo e distribuição para ampliar o contato com novos públicos.</p></article>
-                    <article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="badge-check" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Autoridade e prova social</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Apresentação de experiência, depoimentos, resultados e diferenciais para fortalecer a confiança.</p></article>
-                    <article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="handshake" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Oportunidades e conexões</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Estrutura para transformar reconhecimento em contatos, parcerias e oportunidades comerciais.</p></article>
-                    <article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="clapperboard" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Conteúdo estratégico</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Planejamento e produção de vídeos, fotos, campanhas e materiais que comunicam valor.</p></article>
-                    <article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="workflow" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Estrutura e conversão</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Canais, páginas, atendimento e automações para aproveitar melhor cada oportunidade.</p></article>
-                </div>
-                <div class="glass-panel rounded-3xl border border-cantaloupe/35 p-8 sm:p-10 mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                    <div><span class="text-xs font-bold text-cantaloupe uppercase tracking-widest">Sua presença pode abrir novos caminhos</span><h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Vamos desenvolver sua presença digital?</h2><p class="text-sm text-gray-300 mt-2 max-w-2xl">Entendemos seu momento, seus objetivos e o que torna sua marca relevante. A partir disso, estruturamos uma estratégia que pode incluir posicionamento, conteúdo, gestão de redes sociais e tecnologia. Quando fizer sentido para o projeto, também assumimos o planejamento e a gestão contínua dos seus perfis.</p></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="user-round" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Presen&#231;a</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Colocamos voc&#234; no ambiente digital de maneira profissional, com imagem, identidade e posicionamento.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="eye" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Visibilidade</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Trabalhamos para que mais pessoas conhe&#231;am, acompanhem e consumam seu conte&#250;do.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="badge-check" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Reconhecimento</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Constru&#237;mos uma imagem que comunica confian&#231;a, autoridade, experi&#234;ncia e prova social.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="handshake" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Oportunidades</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Criamos caminhos para atrair clientes, convites, parcerias, neg&#243;cios e novas conex&#245;es.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="trending-up" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Monetiza&#231;&#227;o</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Apoiamos a transforma&#231;&#227;o do reconhecimento em possibilidades reais de receita.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="clock" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Liberdade de tempo</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Nossa equipe assume planejamento, produ&#231;&#227;o, publica&#231;&#227;o e acompanhamento. Voc&#234; n&#227;o precisa fazer tudo sozinho.</p></article></div><section class="mt-12 glass-panel rounded-3xl border border-electric/25 p-8 sm:p-10"><span class="text-xs font-bold text-cantaloupe uppercase tracking-widest">O processo de reconhecimento</span><h2 class="text-3xl font-black text-white mt-3 mb-7">A constru&#231;&#227;o acontece em etapas.</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><article><span class="text-3xl font-black text-cantaloupe">01</span><h3 class="text-lg font-bold text-white mt-2">Presen&#231;a</h3><p class="text-sm text-gray-300 mt-2">Colocamos voc&#234; no ambiente digital de maneira profissional.</p></article><article><span class="text-3xl font-black text-cantaloupe">02</span><h3 class="text-lg font-bold text-white mt-2">Visibilidade</h3><p class="text-sm text-gray-300 mt-2">Trabalhamos para que mais pessoas conhe&#231;am e acompanhem seu conte&#250;do.</p></article><article><span class="text-3xl font-black text-cantaloupe">03</span><h3 class="text-lg font-bold text-white mt-2">Reconhecimento</h3><p class="text-sm text-gray-300 mt-2">Fortalecemos confian&#231;a, autoridade e prova social.</p></article><article><span class="text-3xl font-black text-cantaloupe">04</span><h3 class="text-lg font-bold text-white mt-2">Oportunidades</h3><p class="text-sm text-gray-300 mt-2">Criamos condi&#231;&#245;es para atrair clientes, convites, parcerias e novas conex&#245;es.</p></article><article><span class="text-3xl font-black text-cantaloupe">05</span><h3 class="text-lg font-bold text-white mt-2">Monetiza&#231;&#227;o</h3><p class="text-sm text-gray-300 mt-2">Apoiamos a transforma&#231;&#227;o do reconhecimento em possibilidades de receita.</p></article><article><span class="text-3xl font-black text-cantaloupe">06</span><h3 class="text-lg font-bold text-white mt-2">Liberdade de tempo</h3><p class="text-sm text-gray-300 mt-2">Nossa equipe dedica planejamento, produ&#231;&#227;o e acompanhamento para que voc&#234; foque no que faz de melhor.</p></article></div></section>                <div class="glass-panel rounded-3xl border border-cantaloupe/35 p-8 sm:p-10 mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div><span class="text-xs font-bold text-cantaloupe uppercase tracking-widest">Sua presença pode abrir novos caminhos</span><h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Vamos desenvolver sua presença digital?</h2><p class="text-sm text-gray-300 mt-2 max-w-2xl">Nossa equipe assume o trabalho cont&#237;nuo de estrat&#233;gia, filmagem, edi&#231;&#227;o, conte&#250;do, distribui&#231;&#227;o e acompanhamento. A gest&#227;o de redes sociais faz parte dessa opera&#231;&#227;o, mas n&#227;o &#233; o produto inteiro. Voc&#234; n&#227;o precisa sacrificar seu tempo para construir sua presen&#231;a.</p></div>
                     <a href="https://wa.me/5535998444212?text=Ol%C3%A1%21%20Quero%20desenvolver%20a%20presen%C3%A7a%20digital%20da%20minha%20marca%20com%20a%20Foco%20Digital." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-cantaloupe hover:bg-orange-600 text-night font-black px-6 py-4 rounded-xl text-sm">Conversar com a Foco Digital <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
                 </div>
             </section>
@@ -1483,16 +1434,14 @@
                     <div class="lg:col-span-7">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-electric/35 bg-electric/10 text-electric text-xs font-bold uppercase tracking-widest mb-4">
                             <i data-lucide="users-round" class="w-3.5 h-3.5"></i>
-                            <span>Uma parceira dentro da sua operação</span>
+                            <span>Uma equipe dedicada à sua evolução digital</span>
                         </div>
-                        <h1 class="text-4xl sm:text-6xl font-black text-white leading-[1.05] tracking-tight">
-                            A Foco Digital <span class="text-cantaloupe">se integra à sua equipe.</span>
-                        </h1>
+                        <h1 class="text-4xl sm:text-6xl font-black text-white leading-[1.05] tracking-tight">Uma equipe trabalhando para <span class="text-cantaloupe">levar sua marca mais longe.</span></h1>
                         <p class="text-base sm:text-lg text-gray-300 leading-relaxed mt-6 max-w-3xl">
-                            Atuamos lado a lado com quem conhece o negócio por dentro. Conectamos automação, gestão, audiovisual e tecnologia num plano feito para as prioridades da sua empresa.
+                            Você não precisa contratar e coordenar vários profissionais. A Foco Digital reúne estratégia, direção criativa, produção audiovisual, edição, tecnologia e gestão em uma equipe que trabalha de forma integrada para construir sua presença digital.
                         </p>
                         <p class="text-sm sm:text-base text-gray-400 leading-relaxed mt-4 max-w-3xl">
-                            Da análise de faturamento e dos pontos onde as vendas se perdem à organização de processos e sistemas, reunimos soluções que ajudam sua equipe a trabalhar com mais clareza e menos retrabalho. Produzimos fotografias e vídeos profissionais de produtos e aplicamos tecnologias atuais à operação real do negócio.
+                            Nós dedicamos o tempo de planejamento, gravação, edição, publicação e análise. Você participa das decisões importantes e das gravações combinadas; nossa equipe cuida da execução e da evolução do projeto.
                         </p>
                         <div class="flex flex-col sm:flex-row gap-3 mt-8">
                             <a href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Quero%20entender%20como%20a%20Foco%20Digital%20pode%20se%20integrar%20%C3%A0%20equipe%20da%20minha%20empresa."
@@ -1507,17 +1456,17 @@
                     </div>
                     <div class="lg:col-span-5">
                         <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-electric/25">
-                            <span class="text-[10px] font-mono font-bold uppercase tracking-[.18em] text-electric">Visão conectada do negócio</span>
-                            <h2 class="text-2xl font-black text-white mt-3 mb-6">Cada frente ajuda a próxima.</h2>
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-[.18em] text-electric">Nossa estrutura de trabalho</span>
+                            <h2 class="text-2xl font-black text-white mt-3 mb-6">Especialistas trabalhando juntos.</h2>
                             <div class="space-y-3">
                                 <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
                                     <span class="grid place-items-center w-9 h-9 rounded-lg bg-cantaloupe/15 text-cantaloupe"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
-                                    <div><strong class="block text-sm text-white">Atendimento</strong><span class="text-xs text-gray-400">Conversa vira oportunidade</span></div>
+                                    <div><strong class="block text-sm text-white">Estrat&#233;gia</strong><span class="text-xs text-gray-400">Dire&#231;&#227;o e posicionamento</span></div>
                                     <i data-lucide="arrow-down-right" class="w-4 h-4 text-gray-500 ml-auto"></i>
                                 </div>
                                 <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
                                     <span class="grid place-items-center w-9 h-9 rounded-lg bg-electric/15 text-electric"><i data-lucide="workflow" class="w-4 h-4"></i></span>
-                                    <div><strong class="block text-sm text-white">Operação</strong><span class="text-xs text-gray-400">Processos e sistemas se conectam</span></div>
+                                    <div><strong class="block text-sm text-white">Operação</strong><span class="text-xs text-gray-400">Filmagem, dire&#231;&#227;o e edi&#231;&#227;o</span></div>
                                     <i data-lucide="arrow-down-right" class="w-4 h-4 text-gray-500 ml-auto"></i>
                                 </div>
                                 <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
@@ -1527,7 +1476,7 @@
                                 </div>
                                 <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
                                     <span class="grid place-items-center w-9 h-9 rounded-lg bg-electric/15 text-electric"><i data-lucide="megaphone" class="w-4 h-4"></i></span>
-                                    <div><strong class="block text-sm text-white">Dados</strong><span class="text-xs text-gray-400">Indicadores orientam as decisões</span></div>
+                                    <div><strong class="block text-sm text-white">Presen&#231;a digital</strong><span class="text-xs text-gray-400">Indicadores orientam as decisões</span></div>
                                     <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 ml-auto"></i>
                                 </div>
                             </div>
@@ -1538,8 +1487,8 @@
 
                 <section class="mt-16" aria-labelledby="equipe-frentes-title">
                     <div class="max-w-3xl mb-7">
-                        <span class="text-xs font-mono font-bold uppercase tracking-[.18em] text-cantaloupe">Uma operação, várias especialidades</span>
-                        <h2 id="equipe-frentes-title" class="text-3xl sm:text-4xl font-black text-white mt-3">Apoio para o que sua empresa precisa agora.</h2>
+                        <span class="text-xs font-mono font-bold uppercase tracking-[.18em] text-cantaloupe">Nossa equipe, diferentes especialidades</span>
+                        <h2 id="equipe-frentes-title" class="text-3xl sm:text-4xl font-black text-white mt-3">Uma equipe. Diferentes especialidades. Um objetivo.</h2>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                         <article class="glass-card p-6 rounded-2xl">
@@ -1554,17 +1503,17 @@
                         </article>
                         <article class="glass-card p-6 rounded-2xl">
                             <span class="grid place-items-center w-11 h-11 rounded-xl bg-electric/15 text-electric mb-5"><i data-lucide="cpu" class="w-5 h-5"></i></span>
-                            <h3 class="text-lg font-extrabold text-white">Tecnologia & PDV</h3>
-                            <p class="text-sm text-gray-300 leading-relaxed mt-3">Sites, sistemas de caixa, painéis e integrações com tecnologias atuais para aproximar atendimento, vendas e operação.</p>
+                            <h3 class="text-lg font-extrabold text-white">Produção & conteúdo</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed mt-3">Filmagens, fotografia, edição, motion e formatos pensados para apresentar você ao público.</p>
                         </article>
                     </div>
                 </section>
 
                 <section id="como-trabalhamos" class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-4">
-                        <span class="text-xs font-mono font-bold uppercase tracking-[.18em] text-electric">Uma parceria construída com a sua equipe</span>
-                        <h2 class="text-3xl font-black text-white mt-3">Começamos pelo que mais faz diferença.</h2>
-                        <p class="text-sm text-gray-300 leading-relaxed mt-4">O plano combina pessoas, processos e ferramentas. A implantação avança conforme as prioridades e a capacidade de integração do negócio.</p>
+                        <span class="text-xs font-mono font-bold uppercase tracking-[.18em] text-electric">O tempo de execução fica com a nossa equipe</span>
+                        <h2 class="text-3xl font-black text-white mt-3">Você traz a essência. Nós fazemos acontecer.</h2>
+                        <p class="text-sm text-gray-300 leading-relaxed mt-4">Nossa equipe organiza as etapas, coordena a produção e acompanha a evolução. Seu tempo é valioso: queremos que você participe do que realmente depende de você, enquanto cuidamos do trabalho especializado.</p>
                     </div>
                     <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <article class="glass-panel p-5 rounded-2xl border border-white/8">
@@ -1646,7 +1595,7 @@
             <div class="flex items-center space-x-2">
                 <span class="font-black text-white">FOCO DIGITAL 360°</span>
                 <span class="text-cantaloupe">•</span>
-                <span class="text-gray-400">Agência Integrada de Automação & Tecnologia</span>
+                <span class="text-gray-400">Equipe de presença e transformação digital</span>
             </div>
             <div class="flex items-center space-x-4">
                 <a href="tel:35998444212" class="text-gray-300 hover:text-cantaloupe font-bold flex items-center space-x-1">
@@ -1938,7 +1887,7 @@
         }
 
         // TROCA DE VISÕES COM CORTINA, COMO UMA APRESENTAÇÃO.
-        const viewSequence = ['home', 'audiovisual', 'tecnologia', 'marketing', 'social', 'equipe'];
+        const viewSequence = ['home', 'social', 'audiovisual', 'marketing', 'equipe'];
         let viewTransitionLocked = false;
 
         async function switchView(viewName, { scrollDirection = null } = {}) {
