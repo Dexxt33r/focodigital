@@ -73,7 +73,23 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-#motionField {
+        .audience-welcome{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+        .audience-welcome.is-open{opacity:1;visibility:visible;pointer-events:auto}
+        .audience-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(4,6,12,.72);backdrop-filter:blur(15px) saturate(.72);-webkit-backdrop-filter:blur(15px) saturate(.72)}
+        .audience-dialog{position:relative;width:min(900px,100%);padding:clamp(25px,5vw,52px);border:1px solid rgba(255,255,255,.15);border-radius:27px;background:linear-gradient(145deg,rgba(20,23,33,.97),rgba(9,11,18,.97));box-shadow:0 35px 120px rgba(0,0,0,.65);transform:translateY(24px) scale(.975);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+        .audience-welcome.is-open .audience-dialog{transform:translateY(0) scale(1)}
+        .audience-dialog:before{content:"";position:absolute;width:390px;height:390px;right:-160px;top:-220px;border-radius:50%;background:rgba(59,130,246,.16);filter:blur(65px);pointer-events:none}
+        .audience-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.13);border-radius:50%;display:grid;place-items:center;color:#cbd5e1;background:rgba(255,255,255,.04);transition:.25s}.audience-close:hover{color:#fff;background:rgba(255,255,255,.12);transform:rotate(90deg)}.audience-close svg{width:17px;height:17px}
+        .audience-kicker{display:flex;align-items:center;gap:10px;color:#f97316;font-size:10px;font-weight:800;letter-spacing:.19em}.audience-kicker i{width:5px;height:5px;border-radius:50%;background:#3b82f6;box-shadow:0 0 12px #3b82f6}
+        .audience-dialog h2{font-size:clamp(34px,5.5vw,58px);line-height:1.02;font-weight:900;letter-spacing:-.045em;margin-top:22px;color:#fff}.audience-dialog h2 em{font-style:normal;color:#f97316}.audience-intro{max-width:570px;color:#aab2c2;font-size:14px;line-height:1.7;margin-top:14px}
+        .audience-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.audience-option{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;text-align:left;padding:23px;border-radius:19px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+        .audience-option:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}.audience-person:hover{border-color:rgba(249,115,22,.7)}.audience-business:hover{border-color:rgba(59,130,246,.75)}
+        .audience-option-top{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:25px}.audience-option-top svg{width:19px;height:19px}.audience-person .audience-option-top svg,.audience-person .audience-option-link{color:#fb923c}.audience-business .audience-option-top svg,.audience-business .audience-option-link{color:#60a5fa}.audience-option-top small{font-size:9px;font-weight:800;letter-spacing:.16em;color:#aab2c2}.audience-option-top b{margin-left:auto;font-size:11px;color:#697386;font-family:'JetBrains Mono',monospace}
+        .audience-option>strong{font-size:clamp(23px,3vw,31px);line-height:1.06;font-weight:850;letter-spacing:-.035em;color:#fff}.audience-option>strong em{font-style:normal;color:#f97316}.audience-business>strong em{color:#60a5fa}.audience-option-desc{font-size:12px;line-height:1.65;color:#aab2c2;margin-top:13px;max-width:340px}.audience-option-link{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font-size:12px;font-weight:800}.audience-option-link svg{width:15px;height:15px}
+        .audience-footnote{text-align:center;font-size:11px;color:#7e8798;margin-top:22px}.audience-footnote a{color:#e2e8f0;text-decoration:underline;text-underline-offset:3px}body.audience-open{overflow:hidden}
+        @media(max-width:640px){.audience-welcome{padding:12px}.audience-dialog{padding:25px 18px 20px;border-radius:22px;max-height:calc(100dvh - 24px);overflow-y:auto}.audience-dialog h2{font-size:36px;margin-top:18px;padding-right:22px}.audience-intro{font-size:12px}.audience-options{grid-template-columns:1fr;gap:10px;margin-top:22px}.audience-option{min-height:210px;padding:18px}.audience-option-top{margin-bottom:17px}.audience-option>strong{font-size:25px}.audience-option-link{padding-top:15px}.audience-close{right:12px;top:12px}}
+        @media(prefers-reduced-motion:reduce){.audience-welcome,.audience-dialog,.audience-option{transition:none!important}}
+        #motionField {
             position: fixed;
             inset: 0;
             width: 100%;
@@ -84,10 +100,74 @@
             transition: opacity .8s ease, filter .8s ease;
         }
 
-        body[data-view="audiovisual"] #motionField { opacity: .82; filter: saturate(1.18); }
-        body[data-view="tecnologia"] #motionField { opacity: .62; filter: saturate(.92); }
-        body[data-view="marketing"] #motionField { opacity: .76; filter: saturate(1.1); }
-        body[data-view="equipe"] #motionField { opacity: .72; filter: saturate(1.04); }
+        body[data-view="audiovisual"]         .audience-welcome{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+        .audience-welcome.is-open{opacity:1;visibility:visible;pointer-events:auto}
+        .audience-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(4,6,12,.72);backdrop-filter:blur(15px) saturate(.72);-webkit-backdrop-filter:blur(15px) saturate(.72)}
+        .audience-dialog{position:relative;width:min(900px,100%);padding:clamp(25px,5vw,52px);border:1px solid rgba(255,255,255,.15);border-radius:27px;background:linear-gradient(145deg,rgba(20,23,33,.97),rgba(9,11,18,.97));box-shadow:0 35px 120px rgba(0,0,0,.65);transform:translateY(24px) scale(.975);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+        .audience-welcome.is-open .audience-dialog{transform:translateY(0) scale(1)}
+        .audience-dialog:before{content:"";position:absolute;width:390px;height:390px;right:-160px;top:-220px;border-radius:50%;background:rgba(59,130,246,.16);filter:blur(65px);pointer-events:none}
+        .audience-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.13);border-radius:50%;display:grid;place-items:center;color:#cbd5e1;background:rgba(255,255,255,.04);transition:.25s}.audience-close:hover{color:#fff;background:rgba(255,255,255,.12);transform:rotate(90deg)}.audience-close svg{width:17px;height:17px}
+        .audience-kicker{display:flex;align-items:center;gap:10px;color:#f97316;font-size:10px;font-weight:800;letter-spacing:.19em}.audience-kicker i{width:5px;height:5px;border-radius:50%;background:#3b82f6;box-shadow:0 0 12px #3b82f6}
+        .audience-dialog h2{font-size:clamp(34px,5.5vw,58px);line-height:1.02;font-weight:900;letter-spacing:-.045em;margin-top:22px;color:#fff}.audience-dialog h2 em{font-style:normal;color:#f97316}.audience-intro{max-width:570px;color:#aab2c2;font-size:14px;line-height:1.7;margin-top:14px}
+        .audience-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.audience-option{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;text-align:left;padding:23px;border-radius:19px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+        .audience-option:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}.audience-person:hover{border-color:rgba(249,115,22,.7)}.audience-business:hover{border-color:rgba(59,130,246,.75)}
+        .audience-option-top{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:25px}.audience-option-top svg{width:19px;height:19px}.audience-person .audience-option-top svg,.audience-person .audience-option-link{color:#fb923c}.audience-business .audience-option-top svg,.audience-business .audience-option-link{color:#60a5fa}.audience-option-top small{font-size:9px;font-weight:800;letter-spacing:.16em;color:#aab2c2}.audience-option-top b{margin-left:auto;font-size:11px;color:#697386;font-family:'JetBrains Mono',monospace}
+        .audience-option>strong{font-size:clamp(23px,3vw,31px);line-height:1.06;font-weight:850;letter-spacing:-.035em;color:#fff}.audience-option>strong em{font-style:normal;color:#f97316}.audience-business>strong em{color:#60a5fa}.audience-option-desc{font-size:12px;line-height:1.65;color:#aab2c2;margin-top:13px;max-width:340px}.audience-option-link{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font-size:12px;font-weight:800}.audience-option-link svg{width:15px;height:15px}
+        .audience-footnote{text-align:center;font-size:11px;color:#7e8798;margin-top:22px}.audience-footnote a{color:#e2e8f0;text-decoration:underline;text-underline-offset:3px}body.audience-open{overflow:hidden}
+        @media(max-width:640px){.audience-welcome{padding:12px}.audience-dialog{padding:25px 18px 20px;border-radius:22px;max-height:calc(100dvh - 24px);overflow-y:auto}.audience-dialog h2{font-size:36px;margin-top:18px;padding-right:22px}.audience-intro{font-size:12px}.audience-options{grid-template-columns:1fr;gap:10px;margin-top:22px}.audience-option{min-height:210px;padding:18px}.audience-option-top{margin-bottom:17px}.audience-option>strong{font-size:25px}.audience-option-link{padding-top:15px}.audience-close{right:12px;top:12px}}
+        @media(prefers-reduced-motion:reduce){.audience-welcome,.audience-dialog,.audience-option{transition:none!important}}
+        #motionField { opacity: .82; filter: saturate(1.18); }
+        body[data-view="tecnologia"]         .audience-welcome{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+        .audience-welcome.is-open{opacity:1;visibility:visible;pointer-events:auto}
+        .audience-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(4,6,12,.72);backdrop-filter:blur(15px) saturate(.72);-webkit-backdrop-filter:blur(15px) saturate(.72)}
+        .audience-dialog{position:relative;width:min(900px,100%);padding:clamp(25px,5vw,52px);border:1px solid rgba(255,255,255,.15);border-radius:27px;background:linear-gradient(145deg,rgba(20,23,33,.97),rgba(9,11,18,.97));box-shadow:0 35px 120px rgba(0,0,0,.65);transform:translateY(24px) scale(.975);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+        .audience-welcome.is-open .audience-dialog{transform:translateY(0) scale(1)}
+        .audience-dialog:before{content:"";position:absolute;width:390px;height:390px;right:-160px;top:-220px;border-radius:50%;background:rgba(59,130,246,.16);filter:blur(65px);pointer-events:none}
+        .audience-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.13);border-radius:50%;display:grid;place-items:center;color:#cbd5e1;background:rgba(255,255,255,.04);transition:.25s}.audience-close:hover{color:#fff;background:rgba(255,255,255,.12);transform:rotate(90deg)}.audience-close svg{width:17px;height:17px}
+        .audience-kicker{display:flex;align-items:center;gap:10px;color:#f97316;font-size:10px;font-weight:800;letter-spacing:.19em}.audience-kicker i{width:5px;height:5px;border-radius:50%;background:#3b82f6;box-shadow:0 0 12px #3b82f6}
+        .audience-dialog h2{font-size:clamp(34px,5.5vw,58px);line-height:1.02;font-weight:900;letter-spacing:-.045em;margin-top:22px;color:#fff}.audience-dialog h2 em{font-style:normal;color:#f97316}.audience-intro{max-width:570px;color:#aab2c2;font-size:14px;line-height:1.7;margin-top:14px}
+        .audience-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.audience-option{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;text-align:left;padding:23px;border-radius:19px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+        .audience-option:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}.audience-person:hover{border-color:rgba(249,115,22,.7)}.audience-business:hover{border-color:rgba(59,130,246,.75)}
+        .audience-option-top{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:25px}.audience-option-top svg{width:19px;height:19px}.audience-person .audience-option-top svg,.audience-person .audience-option-link{color:#fb923c}.audience-business .audience-option-top svg,.audience-business .audience-option-link{color:#60a5fa}.audience-option-top small{font-size:9px;font-weight:800;letter-spacing:.16em;color:#aab2c2}.audience-option-top b{margin-left:auto;font-size:11px;color:#697386;font-family:'JetBrains Mono',monospace}
+        .audience-option>strong{font-size:clamp(23px,3vw,31px);line-height:1.06;font-weight:850;letter-spacing:-.035em;color:#fff}.audience-option>strong em{font-style:normal;color:#f97316}.audience-business>strong em{color:#60a5fa}.audience-option-desc{font-size:12px;line-height:1.65;color:#aab2c2;margin-top:13px;max-width:340px}.audience-option-link{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font-size:12px;font-weight:800}.audience-option-link svg{width:15px;height:15px}
+        .audience-footnote{text-align:center;font-size:11px;color:#7e8798;margin-top:22px}.audience-footnote a{color:#e2e8f0;text-decoration:underline;text-underline-offset:3px}body.audience-open{overflow:hidden}
+        @media(max-width:640px){.audience-welcome{padding:12px}.audience-dialog{padding:25px 18px 20px;border-radius:22px;max-height:calc(100dvh - 24px);overflow-y:auto}.audience-dialog h2{font-size:36px;margin-top:18px;padding-right:22px}.audience-intro{font-size:12px}.audience-options{grid-template-columns:1fr;gap:10px;margin-top:22px}.audience-option{min-height:210px;padding:18px}.audience-option-top{margin-bottom:17px}.audience-option>strong{font-size:25px}.audience-option-link{padding-top:15px}.audience-close{right:12px;top:12px}}
+        @media(prefers-reduced-motion:reduce){.audience-welcome,.audience-dialog,.audience-option{transition:none!important}}
+        #motionField { opacity: .62; filter: saturate(.92); }
+        body[data-view="marketing"]         .audience-welcome{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+        .audience-welcome.is-open{opacity:1;visibility:visible;pointer-events:auto}
+        .audience-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(4,6,12,.72);backdrop-filter:blur(15px) saturate(.72);-webkit-backdrop-filter:blur(15px) saturate(.72)}
+        .audience-dialog{position:relative;width:min(900px,100%);padding:clamp(25px,5vw,52px);border:1px solid rgba(255,255,255,.15);border-radius:27px;background:linear-gradient(145deg,rgba(20,23,33,.97),rgba(9,11,18,.97));box-shadow:0 35px 120px rgba(0,0,0,.65);transform:translateY(24px) scale(.975);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+        .audience-welcome.is-open .audience-dialog{transform:translateY(0) scale(1)}
+        .audience-dialog:before{content:"";position:absolute;width:390px;height:390px;right:-160px;top:-220px;border-radius:50%;background:rgba(59,130,246,.16);filter:blur(65px);pointer-events:none}
+        .audience-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.13);border-radius:50%;display:grid;place-items:center;color:#cbd5e1;background:rgba(255,255,255,.04);transition:.25s}.audience-close:hover{color:#fff;background:rgba(255,255,255,.12);transform:rotate(90deg)}.audience-close svg{width:17px;height:17px}
+        .audience-kicker{display:flex;align-items:center;gap:10px;color:#f97316;font-size:10px;font-weight:800;letter-spacing:.19em}.audience-kicker i{width:5px;height:5px;border-radius:50%;background:#3b82f6;box-shadow:0 0 12px #3b82f6}
+        .audience-dialog h2{font-size:clamp(34px,5.5vw,58px);line-height:1.02;font-weight:900;letter-spacing:-.045em;margin-top:22px;color:#fff}.audience-dialog h2 em{font-style:normal;color:#f97316}.audience-intro{max-width:570px;color:#aab2c2;font-size:14px;line-height:1.7;margin-top:14px}
+        .audience-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.audience-option{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;text-align:left;padding:23px;border-radius:19px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+        .audience-option:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}.audience-person:hover{border-color:rgba(249,115,22,.7)}.audience-business:hover{border-color:rgba(59,130,246,.75)}
+        .audience-option-top{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:25px}.audience-option-top svg{width:19px;height:19px}.audience-person .audience-option-top svg,.audience-person .audience-option-link{color:#fb923c}.audience-business .audience-option-top svg,.audience-business .audience-option-link{color:#60a5fa}.audience-option-top small{font-size:9px;font-weight:800;letter-spacing:.16em;color:#aab2c2}.audience-option-top b{margin-left:auto;font-size:11px;color:#697386;font-family:'JetBrains Mono',monospace}
+        .audience-option>strong{font-size:clamp(23px,3vw,31px);line-height:1.06;font-weight:850;letter-spacing:-.035em;color:#fff}.audience-option>strong em{font-style:normal;color:#f97316}.audience-business>strong em{color:#60a5fa}.audience-option-desc{font-size:12px;line-height:1.65;color:#aab2c2;margin-top:13px;max-width:340px}.audience-option-link{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font-size:12px;font-weight:800}.audience-option-link svg{width:15px;height:15px}
+        .audience-footnote{text-align:center;font-size:11px;color:#7e8798;margin-top:22px}.audience-footnote a{color:#e2e8f0;text-decoration:underline;text-underline-offset:3px}body.audience-open{overflow:hidden}
+        @media(max-width:640px){.audience-welcome{padding:12px}.audience-dialog{padding:25px 18px 20px;border-radius:22px;max-height:calc(100dvh - 24px);overflow-y:auto}.audience-dialog h2{font-size:36px;margin-top:18px;padding-right:22px}.audience-intro{font-size:12px}.audience-options{grid-template-columns:1fr;gap:10px;margin-top:22px}.audience-option{min-height:210px;padding:18px}.audience-option-top{margin-bottom:17px}.audience-option>strong{font-size:25px}.audience-option-link{padding-top:15px}.audience-close{right:12px;top:12px}}
+        @media(prefers-reduced-motion:reduce){.audience-welcome,.audience-dialog,.audience-option{transition:none!important}}
+        #motionField { opacity: .76; filter: saturate(1.1); }
+        body[data-view="equipe"]         .audience-welcome{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:22px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s ease}
+        .audience-welcome.is-open{opacity:1;visibility:visible;pointer-events:auto}
+        .audience-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(4,6,12,.72);backdrop-filter:blur(15px) saturate(.72);-webkit-backdrop-filter:blur(15px) saturate(.72)}
+        .audience-dialog{position:relative;width:min(900px,100%);padding:clamp(25px,5vw,52px);border:1px solid rgba(255,255,255,.15);border-radius:27px;background:linear-gradient(145deg,rgba(20,23,33,.97),rgba(9,11,18,.97));box-shadow:0 35px 120px rgba(0,0,0,.65);transform:translateY(24px) scale(.975);transition:transform .55s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+        .audience-welcome.is-open .audience-dialog{transform:translateY(0) scale(1)}
+        .audience-dialog:before{content:"";position:absolute;width:390px;height:390px;right:-160px;top:-220px;border-radius:50%;background:rgba(59,130,246,.16);filter:blur(65px);pointer-events:none}
+        .audience-close{position:absolute;right:18px;top:18px;width:38px;height:38px;border:1px solid rgba(255,255,255,.13);border-radius:50%;display:grid;place-items:center;color:#cbd5e1;background:rgba(255,255,255,.04);transition:.25s}.audience-close:hover{color:#fff;background:rgba(255,255,255,.12);transform:rotate(90deg)}.audience-close svg{width:17px;height:17px}
+        .audience-kicker{display:flex;align-items:center;gap:10px;color:#f97316;font-size:10px;font-weight:800;letter-spacing:.19em}.audience-kicker i{width:5px;height:5px;border-radius:50%;background:#3b82f6;box-shadow:0 0 12px #3b82f6}
+        .audience-dialog h2{font-size:clamp(34px,5.5vw,58px);line-height:1.02;font-weight:900;letter-spacing:-.045em;margin-top:22px;color:#fff}.audience-dialog h2 em{font-style:normal;color:#f97316}.audience-intro{max-width:570px;color:#aab2c2;font-size:14px;line-height:1.7;margin-top:14px}
+        .audience-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.audience-option{position:relative;display:flex;min-height:270px;flex-direction:column;align-items:flex-start;text-align:left;padding:23px;border-radius:19px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+        .audience-option:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}.audience-person:hover{border-color:rgba(249,115,22,.7)}.audience-business:hover{border-color:rgba(59,130,246,.75)}
+        .audience-option-top{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:25px}.audience-option-top svg{width:19px;height:19px}.audience-person .audience-option-top svg,.audience-person .audience-option-link{color:#fb923c}.audience-business .audience-option-top svg,.audience-business .audience-option-link{color:#60a5fa}.audience-option-top small{font-size:9px;font-weight:800;letter-spacing:.16em;color:#aab2c2}.audience-option-top b{margin-left:auto;font-size:11px;color:#697386;font-family:'JetBrains Mono',monospace}
+        .audience-option>strong{font-size:clamp(23px,3vw,31px);line-height:1.06;font-weight:850;letter-spacing:-.035em;color:#fff}.audience-option>strong em{font-style:normal;color:#f97316}.audience-business>strong em{color:#60a5fa}.audience-option-desc{font-size:12px;line-height:1.65;color:#aab2c2;margin-top:13px;max-width:340px}.audience-option-link{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:22px;font-size:12px;font-weight:800}.audience-option-link svg{width:15px;height:15px}
+        .audience-footnote{text-align:center;font-size:11px;color:#7e8798;margin-top:22px}.audience-footnote a{color:#e2e8f0;text-decoration:underline;text-underline-offset:3px}body.audience-open{overflow:hidden}
+        @media(max-width:640px){.audience-welcome{padding:12px}.audience-dialog{padding:25px 18px 20px;border-radius:22px;max-height:calc(100dvh - 24px);overflow-y:auto}.audience-dialog h2{font-size:36px;margin-top:18px;padding-right:22px}.audience-intro{font-size:12px}.audience-options{grid-template-columns:1fr;gap:10px;margin-top:22px}.audience-option{min-height:210px;padding:18px}.audience-option-top{margin-bottom:17px}.audience-option>strong{font-size:25px}.audience-option-link{padding-top:15px}.audience-close{right:12px;top:12px}}
+        @media(prefers-reduced-motion:reduce){.audience-welcome,.audience-dialog,.audience-option{transition:none!important}}
+        #motionField { opacity: .72; filter: saturate(1.04); }
 
         .scroll-progress {
             position: fixed;
@@ -754,6 +834,27 @@
       button, a { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
       @supports not (height: 100svh) { body { min-height:-webkit-fill-available; } }
     </style>
+
+    <style id="presence-experience">
+        #view-social>section>div:first-child{max-width:820px;margin-bottom:clamp(42px,7vw,82px)}
+        #view-social>section>div:first-child h1{font-size:clamp(42px,6.4vw,76px);line-height:.99;letter-spacing:-.055em}
+        #view-social>section>div:first-child p{max-width:710px;margin-left:auto;margin-right:auto;font-size:clamp(15px,1.4vw,18px);line-height:1.85;color:#c0c6d2}
+        #view-social>section>section:first-of-type{position:relative;overflow:hidden;background:linear-gradient(125deg,rgba(249,115,22,.075),rgba(12,14,22,.94) 42%,rgba(59,130,246,.07));box-shadow:0 28px 90px rgba(0,0,0,.22)}
+        #view-social>section>section:first-of-type:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#f97316,#3b82f6);opacity:.9}
+        #view-social>section>section:first-of-type article{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+        #view-social>section>section:first-of-type article:hover{transform:translateY(-5px);border-color:rgba(249,115,22,.45);background:rgba(255,255,255,.055)}
+        #view-social>section>.grid article{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+        #view-social>section>.grid article:hover{transform:translateY(-7px);border-color:rgba(249,115,22,.45);box-shadow:0 18px 48px rgba(0,0,0,.24)}
+        #view-social>section>.grid article:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:linear-gradient(90deg,#f97316,#3b82f6);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+        #view-social>section>.grid article:hover:after{transform:scaleX(1)}
+        #view-social>section>section:nth-of-type(2){position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(20,23,33,.96),rgba(8,10,16,.94))}
+        #view-social>section>section:nth-of-type(2)>div:last-child article{position:relative;padding:15px 16px;border-left:1px solid rgba(249,115,22,.35);transition:transform .3s,border-color .3s}
+        #view-social>section>section:nth-of-type(2)>div:last-child article:hover{transform:translateX(5px);border-left-color:#f97316}
+        #view-social a.bg-cantaloupe{box-shadow:0 10px 35px rgba(249,115,22,.16);transition:transform .25s,box-shadow .25s}
+        #view-social a.bg-cantaloupe:hover{transform:translateY(-3px);box-shadow:0 16px 42px rgba(249,115,22,.25)}
+        @media(prefers-reduced-motion:reduce){#view-social *{scroll-behavior:auto!important;transition:none!important}}
+    </style>
+
 </head>
 <body id="bodyTag" data-view="home" class="relative selection:bg-cantaloupe selection:text-night min-h-screen flex flex-col justify-between">
     <div id="pageCurtain" class="page-curtain" aria-hidden="true">
@@ -775,7 +876,7 @@
         <header class="floating-nav-dock w-full max-w-6xl rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
             
             <!-- LOGO FOCO - Texto FOCO com "O" = lente de câmera -->
-            <a href="javascript:void(0)" onclick="switchView('home')" class="flex items-center space-x-2 group">
+            <a href="javascript:void(0)" onclick="openAudienceWelcome()" class="flex items-center space-x-2 group" aria-label="Escolher perfil">
                 <div class="h-8 flex items-center">
                     <!-- F -->
                     <svg class="h-7 w-auto transition-transform group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -787,13 +888,6 @@
                         <path d="M36 38 L36 62 L46 62 L46 38 Z" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
                         <text x="55" y="65" font-family="'Outfit', sans-serif" font-weight="900" font-size="28" fill="#FFFFFF">CO</text>
                     </svg>
-                    <!-- Badge com seta de crescimento animada -->
-                    <span class="ml-2 px-2 py-2 rounded-full text-[10px] font-black bg-gradient-to-r from-cantaloupe via-electric to-cantaloupe text-white flex items-center justify-center hidden lg:inline-block shadow-lg shadow-cantaloupe/20 group">
-                        <svg class="w-4 h-4 text-white animate-pulse-slow" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M7 11L12 6L17 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M12 6V18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </span>
                 </div>
             </a>
 
@@ -820,6 +914,30 @@
     <!-- MENU MOBILE FLUTUANTE -->
     <div id="mobileMenu" class="hidden fixed top-20 inset-x-4 z-40 floating-nav-dock rounded-2xl p-6 space-y-3 lg:hidden"><button onclick="switchView('home')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Início</button><button onclick="switchView('social')" class="w-full text-left text-cantaloupe font-black text-sm py-2">Presença digital</button><button onclick="switchView('audiovisual')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Audiovisual & Motion</button><button onclick="switchView('marketing')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Automação & IA</button><button onclick="switchView('equipe')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Para empresas</button></div>
 
+    <div id="audienceWelcome" class="audience-welcome" aria-hidden="true">
+      <button class="audience-backdrop" type="button" aria-label="Fechar seleção de perfil" onclick="closeAudienceWelcome()"></button>
+      <section class="audience-dialog" role="dialog" aria-modal="true" aria-labelledby="audienceTitle">
+        <button class="audience-close" type="button" aria-label="Fechar" onclick="closeAudienceWelcome()"><i data-lucide="x"></i></button>
+        <span class="audience-kicker">FOCO DIGITAL <i></i> ESTRATÉGIA, CRIAÇÃO & TECNOLOGIA</span>
+        <h2 id="audienceTitle">O que você quer <em>construir?</em></h2>
+        <p class="audience-intro">A gente tem caminhos diferentes para objetivos diferentes. Escolha o seu e conheça uma experiência feita para você.</p>
+        <div class="audience-options">
+          <button type="button" class="audience-option audience-person" onclick="chooseAudience('social')">
+            <span class="audience-option-top"><i data-lucide="user-round"></i><small>PARA PESSOAS</small><b>01</b></span>
+            <strong>Sua imagem.<br><em>Sua presença.</em></strong>
+            <span class="audience-option-desc">Construa sua marca pessoal, ganhe visibilidade e transforme reconhecimento em oportunidades.</span>
+            <span class="audience-option-link">Quero fortalecer meu nome <i data-lucide="arrow-up-right"></i></span>
+          </button>
+          <button type="button" class="audience-option audience-business" onclick="chooseAudience('equipe')">
+            <span class="audience-option-top"><i data-lucide="building-2"></i><small>PARA EMPRESAS, MARCAS & LOJAS</small><b>02</b></span>
+            <strong>Seu negócio.<br><em>Mais possibilidades.</em></strong>
+            <span class="audience-option-desc">Fortaleça sua marca, profissionalize sua comunicação e conecte tecnologia ao dia a dia da empresa.</span>
+            <span class="audience-option-link">Quero evoluir minha empresa <i data-lucide="arrow-up-right"></i></span>
+          </button>
+        </div>
+        <p class="audience-footnote">Não sabe qual caminho escolher? <a href="https://wa.me/5535998444212?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20para%20entender%20qual%20solu%C3%A7%C3%A3o%20da%20Foco%20Digital%20faz%20sentido%20para%20mim." target="_blank" rel="noopener noreferrer">Converse com nossa equipe.</a></p>
+      </section>
+    </div>
     <!-- CONTÉM TODAS AS PÁGINAS/VISÕES DO ECOSSISTEMA -->
     <main class="relative z-10 pt-32 pb-16 flex-grow">
 
@@ -827,12 +945,7 @@
         <!-- PÁGINA 1: HOME 360° (VISÃO GERAL DO ECOSSISTEMA) -->
         <!-- ========================================== -->
         <div id="view-home" class="page-view active-view">
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12"><div class="glass-panel rounded-3xl border border-white/10 p-6 sm:p-9">
-<div class="max-w-3xl mb-7"><span class="text-xs font-bold text-cantaloupe uppercase tracking-[.18em]">FOCO DIGITAL · DOIS CAMINHOS</span><h2 class="text-3xl sm:text-4xl font-black text-white mt-3">Como podemos ajudar você?</h2><p class="text-sm sm:text-base text-gray-300 mt-3 leading-relaxed">Escolha seu perfil para conhecer as soluções, os serviços e a equipe que fazem sentido para o seu objetivo.</p></div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-<button type="button" onclick="switchView('social')" class="glass-card group text-left rounded-2xl border border-cantaloupe/35 hover:border-cantaloupe p-6 sm:p-8 transition-all"><span class="w-12 h-12 rounded-xl bg-cantaloupe/15 text-cantaloupe flex items-center justify-center mb-5"><i data-lucide="user-round" class="w-6 h-6"></i></span><span class="block text-[10px] font-bold text-cantaloupe tracking-[.18em] uppercase">PARA PESSOAS · MARCA PESSOAL</span><strong class="block text-2xl sm:text-3xl text-white font-black mt-2">Quero fortalecer meu nome.</strong><span class="block text-sm text-gray-300 leading-relaxed mt-3">Para profissionais, especialistas, criadores e pessoas que querem aparecer, construir autoridade e transformar presença digital em oportunidades.</span><span class="inline-flex items-center gap-2 text-cantaloupe font-bold text-sm mt-6">Conhecer soluções para pessoas <i data-lucide="arrow-right" class="w-4 h-4"></i></span></button>
-<button type="button" onclick="switchView('equipe')" class="glass-card group text-left rounded-2xl border border-electric/35 hover:border-electric p-6 sm:p-8 transition-all"><span class="w-12 h-12 rounded-xl bg-electric/15 text-electric flex items-center justify-center mb-5"><i data-lucide="store" class="w-6 h-6"></i></span><span class="block text-[10px] font-bold text-electric tracking-[.18em] uppercase">PARA EMPRESAS · MARCAS · LOJAS</span><strong class="block text-2xl sm:text-3xl text-white font-black mt-2">Quero evoluir meu negócio.</strong><span class="block text-sm text-gray-300 leading-relaxed mt-3">Para empresas que precisam de presença digital profissional, gestão de Instagram, conteúdo, automação, tecnologia e comunicação.</span><span class="inline-flex items-center gap-2 text-electric font-bold text-sm mt-6">Conhecer soluções para empresas <i data-lucide="arrow-right" class="w-4 h-4"></i></span></button>
-</div></div></section>            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left pt-2">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left pt-2">
                 <div class="home-hero-grid">
                     <div class="hero-copy relative z-10">
                 
@@ -1863,6 +1976,10 @@
             }
         }
 
+        function closeAudienceWelcome(){const modal=document.getElementById('audienceWelcome');if(!modal)return;modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('audience-open');}
+        function chooseAudience(view){closeAudienceWelcome();try{sessionStorage.setItem('foco-audience-chosen','1')}catch(_){}switchView(view);}
+        function openAudienceWelcome(){const modal=document.getElementById('audienceWelcome');if(!modal)return;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.classList.add('audience-open');if(window.lucide?.createIcons)window.lucide.createIcons();}
+        document.addEventListener('DOMContentLoaded',()=>{let chosen=false;try{chosen=sessionStorage.getItem('foco-audience-chosen')==='1'}catch(_){}if(!chosen)window.setTimeout(openAudienceWelcome,450);document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAudienceWelcome()});});
         // TROCA DE VISÕES COM CORTINA, COMO UMA APRESENTAÇÃO.
         const viewSequence = ['home', 'social', 'audiovisual', 'marketing', 'equipe'];
         let viewTransitionLocked = false;
