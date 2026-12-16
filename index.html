@@ -6,21 +6,21 @@
     <meta name="theme-color" content="#07070d">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <title>Foco Digital | Soluções para pessoas e empresas</title>
-    <meta name="description" content="Estratégia, presença digital, audiovisual, desenvolvimento e inteligência artificial para pessoas e empresas.">
+    <title>Foco Digital | Presença digital, produção e inteligência artificial</title>
+    <meta name="description" content="A Foco Digital desenvolve soluções digitais, sistemas, automações com IA, experiências interativas e presença digital para transformar operações e criar novas possibilidades.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Foco Digital | Soluções para pessoas e empresas">
-    <meta property="og:description" content="Construímos presença e desenvolvemos soluções digitais para pessoas e empresas.">
+    <meta property="og:title" content="Foco Digital | Presença digital, produção e inteligência artificial">
+    <meta property="og:description" content="Sistemas, automação com IA, experiências digitais e soluções para conectar negócios ao futuro.">
     <meta property="og:url" content="https://focodigitall.vercel.app/">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/jpeg" href="focodigitallogo.jpeg">
     <link rel="apple-touch-icon" href="focodigitallogo.jpeg">
-
+    
     <!-- Tipografia da marca e fonte para dados do simulador -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -51,7 +51,7 @@
             }
         }
     </script>
-
+    
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -754,133 +754,7 @@
       button, a { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
       @supports not (height: 100svh) { body { min-height:-webkit-fill-available; } }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style id="foco-editorial-redesign">
-        :root{--ink:#171918;--paper:#f3f1eb;--muted:#656a65;--orange:#ed6b36;--blue:#2f5f85;--line:rgba(23,25,24,.14)}
-        html{scroll-behavior:smooth}
-        body{background:var(--paper)!important;color:var(--ink)!important;font-family:'DM Sans',sans-serif!important;overflow-x:hidden}
-        #motionField,.scroll-progress,.page-curtain,.next-page-dock{display:none!important}
-        .floating-nav-dock{background:rgba(247,246,241,.94)!important;border:1px solid rgba(23,25,24,.12)!important;border-radius:4px!important;box-shadow:0 10px 34px rgba(23,25,24,.08)!important;backdrop-filter:blur(18px)!important}
-        .fixed.top-4.inset-x-0{padding-inline:clamp(12px,4vw,56px)!important}
-        .fixed.top-4 header{max-width:1440px!important;padding:12px 22px!important}
-        .main-nav{display:flex;align-items:center;gap:clamp(12px,2.5vw,36px)}
-        .main-nav .nav-link{font:600 13px 'DM Sans',sans-serif!important;color:#4b504d!important;padding:9px 0!important;border-bottom:2px solid transparent!important}
-        .main-nav .nav-link.active{color:var(--ink)!important;border-color:var(--orange)!important}
-        .main-nav .nav-link:hover{color:var(--orange)!important}
-        .fixed.top-4 header>div:last-child>a{background:var(--ink)!important;color:#fff!important;border-radius:3px!important;padding:12px 18px!important}
-        .mobile-menu{position:fixed;z-index:50;top:78px;left:16px;right:16px;background:#f8f7f2;border:1px solid var(--line);padding:16px;box-shadow:0 20px 50px #17191820}
-        .mobile-menu button{display:block;width:100%;text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);font-weight:700;color:var(--ink)}
-        main{padding-top:112px!important;perspective:none!important}
-        .page-view{max-width:100%;color:var(--ink)}
-        .audience-home{max-width:1440px;margin:0 auto;padding:32px clamp(18px,5vw,76px) 100px}
-        .home-intro{max-width:920px;margin:26px auto 56px;text-align:center}
-        .home-kicker,.section-overline{font:700 10px 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
-        .kicker-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);margin-right:8px}
-        .home-intro h1{font:700 clamp(48px,7vw,92px)/.99 'Manrope',sans-serif;letter-spacing:-.075em;color:var(--ink);margin:24px 0}
-        .home-intro h1 em,.section-heading h2 em,.home-manifesto h2 em,.detail-copy h1 em,.people-studio h2 em,.detail-cta h2 em,.team-heading h2 em,.business-process h2 em{font-style:normal;color:var(--orange)}
-        .home-intro p{max-width:590px;margin:0 auto;color:#666d67;font-size:17px;line-height:1.7}
-        .audience-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-        .audience-card{position:relative;min-height:590px;overflow:hidden;text-align:left;padding:0;background:#202522;color:white;isolation:isolate;cursor:pointer}
-        .audience-card-image{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .8s cubic-bezier(.2,.75,.25,1);filter:saturate(.8)}
-        .audience-card:hover .audience-card-image{transform:scale(1.045)}
-        .audience-person .audience-card-image{background-image:linear-gradient(0deg,rgba(14,17,16,.94),rgba(14,17,16,.08) 80%),url('media/videos/entrada-foco-digital-poster.png')}
-        .audience-business .audience-card-image{background-image:linear-gradient(0deg,rgba(14,17,16,.95),rgba(14,17,16,.12) 85%),url('media/videos/automacao-empresa-poster.png')}
-        .audience-card:after{content:"";position:absolute;inset:0;z-index:-1;border:1px solid #ffffff35;pointer-events:none}
-        .audience-card-content{position:absolute;left:clamp(24px,4vw,56px);right:clamp(24px,4vw,56px);bottom:clamp(28px,4vw,54px);display:flex;align-items:flex-start;flex-direction:column}
-        .audience-eyebrow{font-size:10px;letter-spacing:.2em;font-weight:700;color:#ffb28d}
-        .audience-card strong{font:700 clamp(38px,4.5vw,64px)/.98 'Manrope',sans-serif;letter-spacing:-.065em;margin:20px 0}
-        .audience-description{font-size:15px;line-height:1.65;color:#e0e3df;max-width:430px}
-        .audience-link{display:flex;align-items:center;gap:12px;margin-top:28px;padding-bottom:8px;border-bottom:1px solid #f18a5e;font-size:13px;font-weight:700}
-        .audience-link svg{width:17px;height:17px}
-        .audience-number{position:absolute;top:28px;right:30px;color:#ffffff9c;font:500 12px 'DM Sans',sans-serif;letter-spacing:.16em}
-        .home-manifesto{display:grid;grid-template-columns:1fr 1fr;gap:28px 9%;align-items:end;padding:92px 5% 30px}
-        .home-manifesto h2{font:700 clamp(34px,4vw,52px)/1.06 'Manrope',sans-serif;letter-spacing:-.055em;margin-top:16px}
-        .home-manifesto p{font-size:16px;line-height:1.8;color:#666d67;max-width:520px}
-        .text-link{grid-column:2;justify-self:start;color:var(--ink);font-weight:700;border-bottom:1px solid var(--orange);padding:0 0 8px;display:flex;gap:10px}
-        .audience-detail{padding:38px clamp(18px,6vw,90px) 100px;max-width:1440px;margin:auto}
-        .detail-hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,7vw,100px);align-items:center;min-height:590px}
-        .detail-copy{padding:34px 0}
-        .detail-copy h1{font:700 clamp(48px,6.2vw,82px)/.98 'Manrope',sans-serif;letter-spacing:-.075em;color:var(--ink);margin:24px 0}
-        .detail-copy p{max-width:560px;color:#626a64;font-size:17px;line-height:1.8}
-        .detail-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-        .button-primary,.button-secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 21px;font-size:13px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
-        .button-primary{background:var(--orange);color:#191b19}
-        .button-primary:hover{background:#ff8b5c;transform:translateY(-2px)}
-        .button-secondary{border:1px solid #aeb3ad;color:var(--ink);background:transparent}
-        .button-secondary:hover{border-color:var(--ink);transform:translateY(-2px)}
-        .detail-visual{height:560px;position:relative;overflow:hidden;background:#d9d8d0}
-        .detail-visual img{width:100%;height:100%;object-fit:cover;display:block}
-        .visual-caption{position:absolute;left:24px;bottom:22px;color:#fff;font-size:10px;letter-spacing:.18em;font-weight:700;text-shadow:0 2px 15px #000}
-        .people-page{background:#f3f1eb}
-        .business-page{background:#202927;color:#f5f4ee}
-        .business-page .detail-copy h1,.business-page .section-heading h2,.business-page .team-heading h2,.business-page .business-process h2{color:#f5f4ee}
-        .business-page .detail-copy p,.business-page .section-heading p,.business-page .team-heading p{color:#c3cbc5}
-        .business-hero{padding:18px 0 60px}
-        .business-visual{background:#303a36}
-        .business-solutions{padding:78px 0}
-        .section-heading{max-width:720px;margin-bottom:42px}
-        .section-heading h2,.team-heading h2,.business-process h2{font:700 clamp(38px,5vw,62px)/1.02 'Manrope',sans-serif;letter-spacing:-.06em;color:var(--ink);margin:18px 0}
-        .section-heading p,.team-heading p{font-size:16px;line-height:1.75;color:#666d67;max-width:600px}
-        .recognition-section{padding:90px 0 80px;border-top:1px solid var(--line)}
-        .recognition-list{display:grid;grid-template-columns:1fr 1fr;column-gap:9%;border-top:1px solid var(--line)}
-        .recognition-list article{display:grid;grid-template-columns:55px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
-        .recognition-list article>span{font:600 13px 'DM Sans',sans-serif;color:var(--orange);padding-top:5px}
-        .recognition-list h3{font:700 23px 'Manrope',sans-serif;letter-spacing:-.04em;color:var(--ink)}
-        .recognition-list p{color:#69716b;font-size:14px;line-height:1.7;margin-top:7px}
-        .people-studio{margin:40px 0 80px;background:#e6e2d8;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.1fr .9fr;gap:9%;align-items:center}
-        .people-studio h2{font:700 clamp(34px,4vw,52px)/1.05 'Manrope',sans-serif;letter-spacing:-.06em;margin:18px 0}
-        .people-studio p{color:#626a64;line-height:1.8;max-width:560px}
-        .studio-points{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-        .studio-points span{padding:16px 0;border-bottom:1px solid #b9bdb5;font-size:13px;font-weight:700}
-        .detail-cta{text-align:center;background:#e8e4da;padding:70px 20px;margin-top:50px}
-        .detail-cta h2{font:700 clamp(35px,5vw,58px)/1.05 'Manrope',sans-serif;letter-spacing:-.06em;color:var(--ink);margin:18px 0 28px}
-        .solution-editorial{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #53615a;border-left:1px solid #53615a}
-        .solution-editorial article{padding:38px;min-height:290px;border-right:1px solid #53615a;border-bottom:1px solid #53615a}
-        .solution-editorial article:first-child{background:#2d3934}
-        .solution-editorial article span{font-size:10px;letter-spacing:.16em;color:#f39a73;font-weight:700}
-        .solution-editorial h3{font:700 clamp(25px,3vw,36px)/1.08 'Manrope',sans-serif;letter-spacing:-.05em;color:#f5f4ee;margin:24px 0 14px;max-width:440px}
-        .solution-editorial p{color:#c2cbc4;font-size:14px;line-height:1.75;max-width:480px}
-        .solution-editorial a{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:#ffab88;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
-        .team-section{padding:74px 0;border-top:1px solid #53615a}
-        .team-heading{max-width:760px;margin-bottom:40px}
-        .team-roles{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #53615a;border-bottom:1px solid #53615a}
-        .team-roles div{padding:24px 20px;border-right:1px solid #53615a;display:flex;flex-direction:column;gap:10px}
-        .team-roles div:first-child{padding-left:0}
-        .team-roles b,.process-steps b{font-size:11px;color:#f39a73;letter-spacing:.14em}
-        .team-roles strong{font:700 20px 'Manrope',sans-serif;color:#f5f4ee}
-        .team-roles span{font-size:13px;line-height:1.6;color:#bdc7c0}
-        .business-process{padding:70px 0}
-        .business-process h2{color:#f5f4ee}
-        .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
-        .process-steps article{border-top:1px solid #718078;padding-top:20px}
-        .process-steps h3{font:700 22px 'Manrope',sans-serif;color:#f5f4ee;margin:16px 0 8px}
-        .process-steps p{font-size:13px;line-height:1.7;color:#bdc7c0}
-        #view-audiovisual{background:#171b1b;color:#fff;padding:40px clamp(18px,5vw,76px) 100px;max-width:1440px;margin:auto}
-        #view-audiovisual h1,#view-audiovisual h2,#view-audiovisual h3{font-family:'Manrope',sans-serif;letter-spacing:-.045em;text-transform:none}
-        #view-audiovisual .glass-card,#view-audiovisual .glass-panel{border-radius:2px!important;box-shadow:none!important;background:#232a27!important}
-        #view-audiovisual .text-gray-300{color:#c7d0ca!important}
-        #view-audiovisual .showcase-preview{border-radius:0!important}
-        footer{background:#e8e5dc!important;border-color:#d0cec5!important;color:#59605a!important}
-        footer .text-white{color:var(--ink)!important}
-        footer .text-gray-400,footer .text-gray-300{color:#646b65!important}
-        @media(max-width:850px){.main-nav{display:none}.audience-grid{grid-template-columns:1fr}.audience-card{min-height:520px}.detail-hero{grid-template-columns:1fr;gap:24px}.detail-visual{height:420px}.home-manifesto,.people-studio{grid-template-columns:1fr}.text-link{grid-column:1}.recognition-list{grid-template-columns:1fr}.team-roles{grid-template-columns:1fr 1fr}.team-roles div:nth-child(2){border-right:0}.process-steps{grid-template-columns:1fr 1fr}}
-        @media(max-width:520px){.audience-home{padding-top:14px}.home-intro{margin:18px auto 34px}.home-intro h1{font-size:48px}.audience-card{min-height:490px}.audience-card strong{font-size:42px}.audience-card-content{left:24px;right:24px}.detail-copy h1{font-size:50px}.detail-visual{height:340px}.team-roles,.process-steps,.solution-editorial{grid-template-columns:1fr}.team-roles div{border-right:0;border-bottom:1px solid #53615a;padding-left:0}.solution-editorial article{padding:28px;min-height:auto}.studio-points{grid-template-columns:1fr 1fr}}
-        @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-        header svg text{fill:#171918!important}
-        header svg circle:first-of-type{fill:#f3f1eb!important}
-        header .animate-pulse-slow{display:none!important}
-        #mobileMenuBtn{color:#171918!important}
-        #mobileMenuBtn svg{stroke:#171918!important}
-        #view-marketing,#view-tecnologia{display:none!important}
-        .page-view.active-view{animation:fadeInEditorial .38s ease both}
-        @keyframes fadeInEditorial{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-        .people-page .detail-cta{background:#1f2925}
-        .people-page .detail-cta h2{color:#f6f3ec}
-        .people-page .detail-cta .section-overline{color:#ffab88}
-        .business-page .detail-cta{background:#303c36}
-        .business-page .detail-cta h2{color:#f5f4ee}
-        .business-page .detail-cta .section-overline{color:#ffab88}
-        .audience-card:focus-visible,.button-primary:focus-visible,.button-secondary:focus-visible,.main-nav button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}    </style></head>
+</head>
 <body id="bodyTag" data-view="home" class="relative selection:bg-cantaloupe selection:text-night min-h-screen flex flex-col justify-between">
     <div id="pageCurtain" class="page-curtain" aria-hidden="true">
         <div class="page-curtain-panel"><span class="page-curtain-mark">FOCO <i>·</i> DIGITAL</span></div>
@@ -893,13 +767,13 @@
         </button>
     </div>
 
-
-
+    <canvas id="motionField" aria-hidden="true"></canvas>
+    <div class="scroll-progress" aria-hidden="true"><i></i></div>
 
     <!-- NAVBAR DOCK FLUTUANTE -->
     <div class="fixed top-4 inset-x-0 z-40 flex justify-center px-4">
         <header class="floating-nav-dock w-full max-w-6xl rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between">
-
+            
             <!-- LOGO FOCO - Texto FOCO com "O" = lente de câmera -->
             <a href="javascript:void(0)" onclick="switchView('home')" class="flex items-center space-x-2 group">
                 <div class="h-8 flex items-center">
@@ -924,16 +798,17 @@
             </a>
 
             <!-- MULTI-PAGE NAVIGATION (SWAP DE VISÕES) -->
-            <nav class="main-nav" aria-label="Navegação principal"><button onclick="switchView('home')" id="nav-home" class="nav-link active">Início</button><button onclick="switchView('social')" id="nav-social" class="nav-link">Para pessoas</button><button onclick="switchView('equipe')" id="nav-equipe" class="nav-link">Para empresas</button><button onclick="switchView('audiovisual')" id="nav-audiovisual" class="nav-link">Estúdio</button></nav>
+            <nav class="hidden lg:flex items-center space-x-1 text-xs font-semibold text-gray-300" aria-label="Navegação principal"><button onclick="switchView('home')" id="nav-home" class="nav-link active">Início</button><button onclick="switchView('social')" id="nav-social" class="nav-link font-black text-cantaloupe">Presença digital</button><button onclick="switchView('audiovisual')" id="nav-audiovisual" class="nav-link">Audiovisual & Motion</button><button onclick="switchView('marketing')" id="nav-marketing" class="nav-link">Automação & IA</button><button onclick="switchView('equipe')" id="nav-equipe" class="nav-link">Nossa equipe</button></nav>
 
             <!-- CONTATO DIRETO WHATSAPP -->
             <div class="flex items-center space-x-3">
-                <a href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Foco%20Digital%20e%20quero%20conhecer%20as%20solu%C3%A7%C3%B5es."
+                <a href="https://wa.me/5535998444212?text=Olá!%20Vim%20pelo%20site%20da%20Foco%20Digital%20e%20quero%20conversar%20sobre%20minha%20empresa." 
                    target="_blank"
                    rel="noopener noreferrer"
                    class="bg-cantaloupe hover:bg-orange-600 text-night font-black px-4 py-2 rounded-full text-xs tracking-wider flex items-center space-x-1.5 transition-all">
                     <i data-lucide="phone-call" class="w-3.5 h-3.5 fill-night"></i>
-                    <span class="hidden sm:inline">Fale com a equipe</span><span class="sm:hidden">CONTATO</span>
+                    <span class="hidden sm:inline">(35) 99844-4212</span>
+                    <span class="sm:hidden">WHATSAPP</span>
                 </a>
                 <button id="mobileMenuBtn" class="lg:hidden text-white p-1 focus:outline-none" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu">
                     <i data-lucide="menu" class="w-6 h-6"></i>
@@ -943,32 +818,191 @@
     </div>
 
     <!-- MENU MOBILE FLUTUANTE -->
-    <div id="mobileMenu" class="mobile-menu hidden"><button onclick="switchView('home')">Início</button><button onclick="switchView('social')">Para pessoas</button><button onclick="switchView('equipe')">Para empresas</button><button onclick="switchView('audiovisual')">Estúdio</button></div>
+    <div id="mobileMenu" class="hidden fixed top-20 inset-x-4 z-40 floating-nav-dock rounded-2xl p-6 space-y-3 lg:hidden"><button onclick="switchView('home')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Início</button><button onclick="switchView('social')" class="w-full text-left text-cantaloupe font-black text-sm py-2">Presença digital</button><button onclick="switchView('audiovisual')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Audiovisual & Motion</button><button onclick="switchView('marketing')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Automação & IA</button><button onclick="switchView('equipe')" class="w-full text-left text-gray-200 font-semibold text-sm py-2">Nossa equipe</button></div>
 
     <!-- CONTÉM TODAS AS PÁGINAS/VISÕES DO ECOSSISTEMA -->
-    <main class="relative z-10 pt-32 pb-16 flex-grow"><div id="view-home" class="page-view audience-home active-view">
-<section class="home-intro">
-<div class="home-kicker"><span class="kicker-dot"></span> FOCO DIGITAL · ESTRATÉGIA, CRIAÇÃO E TECNOLOGIA</div>
-<h1>O próximo capítulo<br><em>começa com você.</em></h1>
-<p>Construímos presença, reputação e soluções digitais. Escolha o caminho que faz sentido para o seu momento.</p>
-</section>
-<section class="audience-grid" aria-label="Escolha seu perfil">
-<button type="button" class="audience-card audience-person" onclick="switchView('social')" aria-label="Conhecer soluções para pessoas e marcas pessoais">
-<span class="audience-card-image" aria-hidden="true"></span><span class="audience-card-content"><span class="audience-eyebrow">PARA PESSOAS · MARCA PESSOAL</span><strong>Sua história<br>merece ser vista.</strong><span class="audience-description">Transformamos conhecimento, personalidade e talento em uma presença digital profissional, reconhecida e cheia de possibilidades.</span><span class="audience-link">Quero construir minha presença <i data-lucide="arrow-up-right"></i></span></span><span class="audience-number">01</span>
-</button>
-<button type="button" class="audience-card audience-business" onclick="switchView('equipe')" aria-label="Conhecer soluções para empresas">
-<span class="audience-card-image" aria-hidden="true"></span><span class="audience-card-content"><span class="audience-eyebrow">PARA EMPRESAS · B2B</span><strong>Seu negócio.<br>Mais possibilidades.</strong><span class="audience-description">Desenvolvemos experiências digitais, automações e comunicação para empresas que querem operar melhor e crescer com estrutura.</span><span class="audience-link">Quero evoluir minha empresa <i data-lucide="arrow-up-right"></i></span></span><span class="audience-number">02</span>
-</button>
-</section>
-<section class="home-manifesto">
-<div><span class="section-overline">UMA EQUIPE, MUITAS ESPECIALIDADES</span><h2>Você traz a visão.<br><em>A gente constrói junto.</em></h2></div>
-<p>Estratégia, direção criativa, audiovisual, desenvolvimento e inteligência artificial trabalhando de forma integrada. O tempo de execução é nosso compromisso — para que você possa focar no que faz melhor.</p>
-<button type="button" onclick="switchView('audiovisual')" class="text-link">Conheça nosso estúdio <i data-lucide="arrow-up-right"></i></button>
-</section>
-</div>
-<div id="view-audiovisual" class="page-view">
-            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <main class="relative z-10 pt-32 pb-16 flex-grow">
 
+        <!-- ========================================== -->
+        <!-- PÁGINA 1: HOME 360° (VISÃO GERAL DO ECOSSISTEMA) -->
+        <!-- ========================================== -->
+        <div id="view-home" class="page-view active-view">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left pt-2">
+                <div class="home-hero-grid">
+                    <div class="hero-copy relative z-10">
+                
+                <div class="intro-reveal inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-gray-200 text-xs font-semibold uppercase tracking-wider mb-4 font-raleway">
+                    <span>PRESENÇA · PRODUÇÃO · RECONHECIMENTO</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.02] tracking-tight max-w-4xl">
+                    Sua presença no digital <span class="text-cantaloupe">começa aqui.</span>
+                </h1>
+
+                <p class="intro-reveal max-w-2xl text-base sm:text-lg text-gray-300 mt-6 leading-relaxed font-normal">
+                    
+                    A Foco Digital coloca sua história, seu conhecimento e sua imagem no mundo. Nossa equipe planeja, grava, produz, posiciona e desenvolve a estrutura para transformar presença em reconhecimento, conexões e oportunidades — enquanto dedicamos o trabalho e o tempo necessários para fazer isso acontecer.
+                
+                </p>
+
+                <div class="intro-reveal mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <a href="https://wa.me/5535998444212?text=Olá!%20Quero%20conversar%20sobre%20solu%C3%A7%C3%B5es%20para%20minha%20empresa." 
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="w-full sm:w-auto bg-cantaloupe hover:bg-orange-600 text-night font-inter font-black px-8 py-4 rounded-xl text-sm sm:text-base tracking-wide flex items-center justify-center space-x-3 transition-all">
+                        <span>QUERO CONSTRUIR MINHA PRESENÇA</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+
+                    <button onclick="switchView('social')" class="w-full sm:w-auto glass-panel hover:border-electric text-electric hover:text-white px-8 py-4 rounded-xl text-sm sm:text-base font-raleway font-bold transition-all">
+                        Conhecer nossa estratégia
+                    </button>
+                     </div>
+                    </div>
+
+                    <div class="hero-art-col relative z-10" aria-hidden="true">
+                        <div class="focus-art">
+                            <div class="focus-video-frame">
+                                <video id="homeMotionVideo" class="focus-home-video" autoplay muted loop playsinline preload="metadata" poster="media/videos/entrada-foco-digital-poster.png" data-site-motion data-motion-view="home" data-motion-visible="false" tabindex="-1">
+                                    <source src="media/videos/entrada-foco-digital.mp4" type="video/mp4">
+                                </video>
+                                <span class="focus-video-badge"><i></i>Tecnologia em movimento</span>
+                                <div class="focus-video-caption">
+                                    <div><strong>Ideias transformadas em experiências.</strong><span>Sistemas · IA · experiências digitais</span></div>
+                                    <span class="focus-video-index">FOCO / 360°</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CARDS DE ENTRADA PARA PÁGINAS DEDICADAS -->
+                <div class="mt-12 lg:mt-16 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 text-left">
+                    
+                    <!-- CARD PÁGINA AUDIOVISUAL -->
+                    <div class="glass-card p-8 rounded-3xl relative flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cantaloupe/20 border border-cantaloupe flex items-center justify-center mb-6 text-cantaloupe shadow-glow-orange">
+                                <i data-lucide="video" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-2xl font-raleway font-extrabold text-white mb-1">Audiovisual & Motion</h2>
+                            <p class="text-xs text-cantaloupe font-mono uppercase tracking-wider mb-4">Imagem, vídeo, 3D e experiências</p>
+                            <p class="text-sm font-garamond text-gray-300 leading-relaxed mb-6">
+                                Filmamos você, sua rotina, seu conhecimento e sua história. Criamos vídeos com direção, identidade e edição profissional para apresentar sua personalidade ao mundo e construir sua imagem digital.
+                            </p>
+                        </div>
+                        <button onclick="switchView('audiovisual')" class="w-full py-3 px-4 rounded-xl bg-night border border-cantaloupe/40 hover:bg-cantaloupe text-cantaloupe hover:text-night font-inter font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2">
+                            <span>Conhecer a produção</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- CARD PÁGINA TECNOLOGIA -->
+                    <div class="glass-card p-8 rounded-3xl relative flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-electric/20 border border-electric flex items-center justify-center mb-6 text-electric shadow-glow-blue">
+                                <i data-lucide="cpu" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-2xl font-raleway font-extrabold text-white mb-1">Sistemas & tecnologia</h2>
+                            <p class="text-xs text-electric font-mono uppercase tracking-wider mb-4">Web, Terminal Caixa e Dashboards</p>
+                            <p class="text-sm font-garamond text-gray-300 leading-relaxed mb-6">
+                                Sistemas de caixa, painéis de controle de margem e sites rápidos, adaptados à rotina da empresa.
+                            </p>
+                        </div>
+                        <button onclick="switchView('tecnologia')" class="w-full py-3 px-4 rounded-xl bg-night border border-electric/40 hover:bg-electric text-electric hover:text-white font-inter font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2">
+                            <span>Testar Simulador PDV</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- CARD PÁGINA AUTOMAÇÃO E IA -->
+                    <div class="glass-card p-8 rounded-3xl relative flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-cantaloupe/20 border border-cantaloupe flex items-center justify-center mb-6 text-cantaloupe shadow-glow-orange">
+                                <i data-lucide="trending-up" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-2xl font-raleway font-extrabold text-white mb-1">Automação & IA</h2>
+                            <p class="text-xs text-cantaloupe font-mono uppercase tracking-wider mb-4">Atendimento inteligente e processos conectados</p>
+                            <p class="text-sm font-garamond text-gray-300 leading-relaxed mb-6">
+                                Automação para conectar atendimento, vendas, estoque, financeiro e logística, com integrações definidas para cada operação.
+                            </p>
+                        </div>
+                        <button onclick="switchView('marketing')" class="w-full py-3 px-4 rounded-xl bg-night border border-cantaloupe/40 hover:bg-cantaloupe text-cantaloupe hover:text-night font-inter font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2">
+                            <span>Conhecer automação e IA</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <!-- CARD PÁGINA EQUIPE INTEGRADA -->
+                    <div class="glass-card p-8 rounded-3xl relative flex flex-col justify-between group">
+                        <div>
+                            <div class="w-12 h-12 rounded-2xl bg-electric/20 border border-electric flex items-center justify-center mb-6 text-electric shadow-glow-blue">
+                                <i data-lucide="users-round" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-2xl font-raleway font-extrabold text-white mb-1">Soluções conectadas</h2>
+                            <p class="text-xs text-electric font-mono uppercase tracking-wider mb-4">Operação, automação e tecnologia</p>
+                            <p class="text-sm font-garamond text-gray-300 leading-relaxed mb-6">Uma parceira para conectar tarefas, canais e ferramentas às prioridades da sua empresa.</p>
+                        </div>
+                        <button onclick="switchView('equipe')" class="w-full py-3 px-4 rounded-xl bg-night border border-electric/40 hover:bg-electric text-electric hover:text-white font-inter font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2">
+                            <span>Ver como trabalhamos juntos</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- DIFERENCIAL DIAGNÓSTICO COM COMBINAÇÕES DE FONTES -->
+
+                <div class="mt-20 glass-panel p-8 sm:p-12 rounded-3xl border border-electric/30 text-left">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <span class="text-xs font-raleway font-bold text-electric uppercase tracking-widest">O Método Foco Digital</span>
+                            <h3 class="text-3xl font-lato font-black text-white mt-2 mb-4">Tecnologia que faz sentido na prática.</h3>
+                            <p class="text-base font-garamond text-gray-300 leading-relaxed mb-6">
+                                A Foco Digital transforma desafios em soluções digitais. Projetamos e conectamos <strong class="text-cantaloupe font-inter font-bold">sistemas, experiências e automações inteligentes</strong> para tornar processos mais simples e abrir novas possibilidades para pessoas e empresas.
+                            </p>
+                            <div class="space-y-3 font-raleway">
+                                <div class="flex items-center space-x-3 text-xs font-bold text-gray-200">
+                                    <div class="w-6 h-6 rounded-full bg-cantaloupe/20 text-cantaloupe flex items-center justify-center font-bold">1</div>
+                                    <span>Conversa inicial: entendemos o momento do seu negócio</span>
+                                </div>
+                                <div class="flex items-center space-x-3 text-xs font-bold text-gray-200">
+                                    <div class="w-6 h-6 rounded-full bg-electric/20 text-electric flex items-center justify-center font-bold">2</div>
+                                    <span>Soluções sob medida: audiovisual, automação, web e PDV</span>
+                                </div>
+                                <div class="flex items-center space-x-3 text-xs font-bold text-gray-200">
+                                    <div class="w-6 h-6 rounded-full bg-cantaloupe/20 text-cantaloupe flex items-center justify-center font-bold">3</div>
+                                <span>Integração: conecte atendimento, vendas e operação</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card-orange p-6 rounded-2xl border border-cantaloupe/30 text-center space-y-4">
+                            <i data-lucide="headset" class="w-10 h-10 text-cantaloupe mx-auto"></i>
+                            <h4 class="text-xl font-lato font-black text-white">Converse com a equipe</h4>
+                            <p class="text-xs font-garamond text-gray-200 italic">
+                                Conte um pouco sobre a sua empresa. A gente conversa sobre os próximos passos, sem custo.
+                            </p>
+                            <a href="https://wa.me/5535998444212?text=Olá!%20Quero%20conversar%20sobre%20a%20minha%20empresa." 
+                               target="_blank"
+                               class="inline-block w-full py-3 bg-cantaloupe hover:bg-orange-600 text-night font-inter font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-glow-orange">
+                                Vamos conversar pelo WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- PÁGINA 2: AUDIOVISUAL & MOTION GRAPHICS -->
+        <!-- ========================================== -->
+        <div id="view-audiovisual" class="page-view">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
                 <!-- HEADER DEDICADO -->
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-cantaloupe/40 bg-cantaloupe/10 text-cantaloupe text-xs font-bold uppercase tracking-widest mb-3">
@@ -976,14 +1010,14 @@
                         <span>Produção audiovisual</span>
                     </div>
                     <h1 class="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight">
-                        Audiovisual & <span class="text-cantaloupe">Motion</span>
+                        Audiovisual & <span class="text-cantaloupe">Motion 3D</span>
                     </h1>
                     <p class="text-gray-300 text-sm sm:text-base mt-4 leading-relaxed">Nossa equipe cuida das filmagens, dire&#231;&#227;o, capta&#231;&#227;o, fotografia, edi&#231;&#227;o e motion. Voc&#234; participa, compartilha sua hist&#243;ria e exerce seu talento; n&#243;s transformamos isso em conte&#250;do profissional, pensado para aproximar voc&#234; das pessoas certas.</p>
                 </div>
 
                 <!-- PAINEL TÉCNICO AUDIOVISUAL & EQUALIZADOR -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-12">
-
+                    
                     <!-- VÍDEO DE ENTRADA E REEL INTERATIVO -->
                     <div class="lg:col-span-7 glass-card p-5 sm:p-7 rounded-3xl border border-electric/30 flex flex-col justify-between">
                         <div>
@@ -993,7 +1027,7 @@
                                         <i data-lucide="clapperboard" class="w-5 h-5"></i>
                                     </div>
                                     <div>
-                                        <h3 class="text-white font-bold text-sm">Sua imagem em movimento</h3>
+                                        <h3 class="text-white font-bold text-sm">Sua história em movimento</h3>
                                         <p class="text-[11px] text-gray-400">Direção · filmagem · edição · presença</p>
                                     </div>
                                 </div>
@@ -1023,10 +1057,10 @@
                         <div class="glass-card p-5 rounded-2xl border border-electric/20">
                             <div class="flex items-center space-x-3 text-cantaloupe mb-2">
                                 <i data-lucide="camera" class="w-5 h-5"></i>
-                                <h3 class="text-sm font-bold text-white">Fotografia de marca & retratos</h3>
+                                <h3 class="text-sm font-bold text-white">Fotografia de Produtos & Retratos 4K</h3>
                             </div>
                             <p class="text-xs text-gray-300 leading-relaxed">
-                                Retratos, fotografia de marca e imagens profissionais para construir uma identidade visual reconhecível.
+                                Ensaios para cardápios, e-commerce e fotos de posicionamento de autoridade profissional.
                             </p>
                         </div>
 
@@ -1108,7 +1142,7 @@
         <!-- ========================================== -->
         <div id="view-tecnologia" class="page-view" style="display:none!important">
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
+                
                 <!-- HEADER DEDICADO -->
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-electric/40 bg-electric/10 text-electric text-xs font-bold uppercase tracking-widest mb-3">
@@ -1125,7 +1159,7 @@
 
                 <!-- SIMULADOR INTERATIVO DE TERMINAL CAIXA PDV -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-12">
-
+                    
                     <!-- TERMINAL SELEÇÃO DE PRODUTOS -->
                     <div class="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl border border-electric/30">
                         <div class="flex items-center justify-between pb-4 mb-6 border-b border-electric/20">
@@ -1281,7 +1315,7 @@
         <!-- ========================================== -->
         <div id="view-marketing" class="page-view">
             <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
+                
                 <!-- APRESENTAÇÃO: AUTOMAÇÃO E IA -->
                 <div class="text-center max-w-3xl mx-auto mb-12">
                     <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-cantaloupe/40 bg-cantaloupe/10 text-cantaloupe text-xs font-bold uppercase tracking-widest mb-3">
@@ -1367,7 +1401,7 @@
                     <p class="text-sm text-gray-300 max-w-xl mx-auto mb-6">
                         Veja como atendimento, PDV, pagamento, emissão fiscal e entrega podem trabalhar juntos na sua operação.
                     </p>
-                    <a href="https://wa.me/5535998444212?text=Olá!%20Quero%20simular%20uma%20automação%20para%20minha%20loja%20com%20WhatsApp%2C%20PDV%20e%20logística."
+                    <a href="https://wa.me/5535998444212?text=Olá!%20Quero%20simular%20uma%20automação%20para%20minha%20loja%20com%20WhatsApp%2C%20PDV%20e%20logística." 
                        target="_blank"
                        class="inline-flex items-center space-x-2 bg-cantaloupe hover:bg-orange-600 text-night font-black px-8 py-4 rounded-xl text-xs sm:text-sm tracking-wider uppercase transition-all">
                         <i data-lucide="message-circle" class="w-5 h-5 fill-night"></i>
@@ -1379,71 +1413,142 @@
         </div>
 
         <!-- PÁGINA 5: PRESENÇA, POSICIONAMENTO E AUTORIDADE DIGITAL -->
-        <div id="view-social" class="page-view audience-detail people-page">
-            <section class="detail-hero people-hero">
-                <div class="detail-copy">
-                    <span class="section-overline">FOCO DIGITAL · PARA PESSOAS</span>
-                    <h1>Você já tem<br>algo a dizer.<br><em>Vamos fazer<br>o mundo ouvir.</em></h1>
-                    <p>Transformamos sua história, seu conhecimento e sua personalidade em uma marca pessoal forte. Nossa equipe planeja, grava, edita, publica e acompanha — você não precisa fazer tudo sozinho.</p>
-                    <div class="detail-actions">
-                        <a class="button-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Quero%20construir%20minha%20presen%C3%A7a%20digital%20com%20a%20Foco%20Digital.">Quero ser reconhecido <i data-lucide="arrow-up-right"></i></a>
-                        <button class="button-secondary" onclick="switchView('audiovisual')">Conhecer as filmagens</button>
-                    </div>
+        <div id="view-social" class="page-view">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-electric/35 bg-electric/10 text-blue-300 text-xs font-bold uppercase tracking-widest mb-4"><i data-lucide="sparkles" class="w-4 h-4"></i> Estratégia e posicionamento</div>
+                    <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight">Seu nome pode <span class="text-cantaloupe">chegar mais longe.</span></h1>
+                    <p class="text-gray-300 text-base mt-5 leading-relaxed">A Foco Digital assume o trabalho de construir sua presença: nossa equipe pesquisa, planeja, grava, edita, publica, acompanha e ajusta. Você traz sua história, seu conhecimento e sua personalidade. Nós dedicamos estratégia, profissionais e tempo para transformar isso em visibilidade, reconhecimento e oportunidades.</p>
                 </div>
-                <div class="detail-visual people-visual">
-                    <img src="media/videos/entrada-foco-digital-poster.png" alt="Produção audiovisual da Foco Digital" loading="eager">
-                    <span class="visual-caption">SUA IMAGEM · SUA HISTÓRIA · SUA PRESENÇA</span>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="user-round" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Presen&#231;a</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Colocamos voc&#234; no ambiente digital de maneira profissional, com imagem, identidade e posicionamento.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="eye" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Visibilidade</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Trabalhamos para que mais pessoas conhe&#231;am, acompanhem e consumam seu conte&#250;do.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="badge-check" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Reconhecimento</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Constru&#237;mos uma imagem que comunica confian&#231;a, autoridade, experi&#234;ncia e prova social.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="handshake" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Oportunidades</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Criamos caminhos para atrair clientes, convites, parcerias, neg&#243;cios e novas conex&#245;es.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="trending-up" class="w-7 h-7 text-cantaloupe"></i><h2 class="text-xl font-bold text-white mt-4">Monetiza&#231;&#227;o</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Apoiamos a transforma&#231;&#227;o do reconhecimento em possibilidades reais de receita.</p></article><article class="glass-card rounded-2xl p-6 border border-white/10"><i data-lucide="clock" class="w-7 h-7 text-electric"></i><h2 class="text-xl font-bold text-white mt-4">Liberdade de tempo</h2><p class="text-sm text-gray-300 mt-2 leading-relaxed">Nossa equipe assume planejamento, produ&#231;&#227;o, publica&#231;&#227;o e acompanhamento. Voc&#234; n&#227;o precisa fazer tudo sozinho.</p></article></div><section class="mt-12 glass-panel rounded-3xl border border-electric/25 p-8 sm:p-10"><span class="text-xs font-bold text-cantaloupe uppercase tracking-widest">O processo de reconhecimento</span><h2 class="text-3xl font-black text-white mt-3 mb-7">A constru&#231;&#227;o acontece em etapas.</h2><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"><article><span class="text-3xl font-black text-cantaloupe">01</span><h3 class="text-lg font-bold text-white mt-2">Presen&#231;a</h3><p class="text-sm text-gray-300 mt-2">Colocamos voc&#234; no ambiente digital de maneira profissional.</p></article><article><span class="text-3xl font-black text-cantaloupe">02</span><h3 class="text-lg font-bold text-white mt-2">Visibilidade</h3><p class="text-sm text-gray-300 mt-2">Trabalhamos para que mais pessoas conhe&#231;am e acompanhem seu conte&#250;do.</p></article><article><span class="text-3xl font-black text-cantaloupe">03</span><h3 class="text-lg font-bold text-white mt-2">Reconhecimento</h3><p class="text-sm text-gray-300 mt-2">Fortalecemos confian&#231;a, autoridade e prova social.</p></article><article><span class="text-3xl font-black text-cantaloupe">04</span><h3 class="text-lg font-bold text-white mt-2">Oportunidades</h3><p class="text-sm text-gray-300 mt-2">Criamos condi&#231;&#245;es para atrair clientes, convites, parcerias e novas conex&#245;es.</p></article><article><span class="text-3xl font-black text-cantaloupe">05</span><h3 class="text-lg font-bold text-white mt-2">Monetiza&#231;&#227;o</h3><p class="text-sm text-gray-300 mt-2">Apoiamos a transforma&#231;&#227;o do reconhecimento em possibilidades de receita.</p></article><article><span class="text-3xl font-black text-cantaloupe">06</span><h3 class="text-lg font-bold text-white mt-2">Liberdade de tempo</h3><p class="text-sm text-gray-300 mt-2">Nossa equipe dedica planejamento, produ&#231;&#227;o e acompanhamento para que voc&#234; foque no que faz de melhor.</p></article></div></section>                <div class="glass-panel rounded-3xl border border-cantaloupe/35 p-8 sm:p-10 mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div><span class="text-xs font-bold text-cantaloupe uppercase tracking-widest">Sua presença pode abrir novos caminhos</span><h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Vamos desenvolver sua presença digital?</h2><p class="text-sm text-gray-300 mt-2 max-w-2xl">Nossa equipe assume o trabalho cont&#237;nuo de estrat&#233;gia, filmagem, edi&#231;&#227;o, conte&#250;do, distribui&#231;&#227;o e acompanhamento. A gest&#227;o de redes sociais faz parte dessa opera&#231;&#227;o, mas n&#227;o &#233; o produto inteiro. Voc&#234; n&#227;o precisa sacrificar seu tempo para construir sua presen&#231;a.</p></div>
+                    <a href="https://wa.me/5535998444212?text=Ol%C3%A1%21%20Quero%20desenvolver%20a%20presen%C3%A7a%20digital%20da%20minha%20marca%20com%20a%20Foco%20Digital." target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-cantaloupe hover:bg-orange-600 text-night font-black px-6 py-4 rounded-xl text-sm">Conversar com a Foco Digital <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
                 </div>
             </section>
-            <section class="recognition-section">
-                <div class="section-heading"><span class="section-overline">O PROCESSO DE RECONHECIMENTO</span><h2>Não é sobre postar.<br><em>É sobre construir valor.</em></h2><p>Uma construção consistente, feita por uma equipe que dedica tempo e trabalho para transformar presença em oportunidades.</p></div>
-                <div class="recognition-list">
-                    <article><span>01</span><div><h3>Presença</h3><p>Colocamos você no ambiente digital de maneira profissional, com imagem, identidade e posicionamento.</p></div></article>
-                    <article><span>02</span><div><h3>Visibilidade</h3><p>Planejamos conteúdo e distribuição para que mais pessoas conheçam, acompanhem e consumam o que você compartilha.</p></div></article>
-                    <article><span>03</span><div><h3>Reconhecimento</h3><p>Construímos uma imagem que transmite confiança, autoridade, experiência e prova social.</p></div></article>
-                    <article><span>04</span><div><h3>Oportunidades</h3><p>Abrimos caminhos para clientes, convites, parcerias, negócios e novas conexões.</p></div></article>
-                    <article><span>05</span><div><h3>Monetização</h3><p>Trabalhamos para transformar atenção e reconhecimento em possibilidades reais de receita.</p></div></article>
-                    <article><span>06</span><div><h3>Liberdade de tempo</h3><p>Nossa equipe assume planejamento, produção, publicação e acompanhamento. Você participa do que só você pode fazer.</p></div></article>
-                </div>
-            </section>
-            <section class="people-studio">
-                <div><span class="section-overline">NOSSO TRABALHO, NÃO MAIS UMA TAREFA SUA</span><h2>Você vive a sua história.<br><em>Nós cuidamos de contá-la.</em></h2><p>Direção, roteiros, gravações, fotografia, edição, motion, calendário editorial e acompanhamento. Uma equipe trabalhando com método para que sua presença tenha continuidade e intenção.</p></div>
-                <div class="studio-points"><span>Estratégia de marca pessoal</span><span>Filmagens e fotografia</span><span>Edição e conteúdo</span><span>Distribuição e gestão</span><span>IA e automações de apoio</span></div>
-            </section>
-            <section class="detail-cta"><span class="section-overline">O PRIMEIRO PASSO</span><h2>O que você quer que as pessoas<br><em>reconheçam em você?</em></h2><a class="button-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20minha%20marca%20pessoal%20e%20presen%C3%A7a%20digital.">Vamos conversar <i data-lucide="arrow-up-right"></i></a></section>
         </div>
-        <div id="view-equipe" class="page-view audience-detail business-page">
-            <section class="detail-hero business-hero">
-                <div class="detail-copy">
-                    <span class="section-overline">FOCO DIGITAL · PARA EMPRESAS</span>
-                    <h1>Menos improviso.<br><em>Mais estrutura<br>para crescer.</em></h1>
-                    <p>Unimos tecnologia, inteligência artificial, desenvolvimento e comunicação para resolver desafios reais da operação e criar novas possibilidades para o negócio.</p>
-                    <div class="detail-actions">
-                        <a class="button-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20solu%C3%A7%C3%B5es%20digitais%20para%20minha%20empresa.">Falar sobre minha empresa <i data-lucide="arrow-up-right"></i></a>
-                        <button class="button-secondary" onclick="switchView('audiovisual')">Conhecer produção audiovisual</button>
+
+        <!-- PÁGINA 6: A FOCO DIGITAL COMO EQUIPE INTEGRADA -->
+        <div id="view-equipe" class="page-view">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-electric/35 bg-electric/10 text-electric text-xs font-bold uppercase tracking-widest mb-4">
+                            <i data-lucide="users-round" class="w-3.5 h-3.5"></i>
+                            <span>Uma equipe dedicada à sua evolução digital</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-6xl font-black text-white leading-[1.05] tracking-tight">Uma equipe trabalhando para <span class="text-cantaloupe">levar sua marca mais longe.</span></h1>
+                        <p class="text-base sm:text-lg text-gray-300 leading-relaxed mt-6 max-w-3xl">
+                            Você não precisa contratar e coordenar vários profissionais. A Foco Digital reúne estratégia, direção criativa, produção audiovisual, edição, tecnologia e gestão em uma equipe que trabalha de forma integrada para construir sua presença digital.
+                        </p>
+                        <p class="text-sm sm:text-base text-gray-400 leading-relaxed mt-4 max-w-3xl">
+                            Nós dedicamos o tempo de planejamento, gravação, edição, publicação e análise. Você participa das decisões importantes e das gravações combinadas; nossa equipe cuida da execução e da evolução do projeto.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-3 mt-8">
+                            <a href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Quero%20entender%20como%20a%20Foco%20Digital%20pode%20se%20integrar%20%C3%A0%20equipe%20da%20minha%20empresa."
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-2 bg-cantaloupe hover:bg-orange-600 text-night font-black px-6 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors">
+                                <span>Conversar sobre minha empresa</span><i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#como-trabalhamos" class="inline-flex items-center justify-center gap-2 border border-white/15 hover:border-electric/60 text-white px-6 py-4 rounded-xl text-xs sm:text-sm font-bold transition-colors">
+                                <span>Ver como começamos</span><i data-lucide="arrow-down" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="glass-panel p-6 sm:p-8 rounded-3xl border border-electric/25">
+                            <span class="text-[10px] font-mono font-bold uppercase tracking-[.18em] text-electric">Nossa estrutura de trabalho</span>
+                            <h2 class="text-2xl font-black text-white mt-3 mb-6">Especialistas trabalhando juntos.</h2>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
+                                    <span class="grid place-items-center w-9 h-9 rounded-lg bg-cantaloupe/15 text-cantaloupe"><i data-lucide="message-circle" class="w-4 h-4"></i></span>
+                                    <div><strong class="block text-sm text-white">Estrat&#233;gia</strong><span class="text-xs text-gray-400">Dire&#231;&#227;o e posicionamento</span></div>
+                                    <i data-lucide="arrow-down-right" class="w-4 h-4 text-gray-500 ml-auto"></i>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
+                                    <span class="grid place-items-center w-9 h-9 rounded-lg bg-electric/15 text-electric"><i data-lucide="workflow" class="w-4 h-4"></i></span>
+                                    <div><strong class="block text-sm text-white">Operação</strong><span class="text-xs text-gray-400">Filmagem, dire&#231;&#227;o e edi&#231;&#227;o</span></div>
+                                    <i data-lucide="arrow-down-right" class="w-4 h-4 text-gray-500 ml-auto"></i>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
+                                    <span class="grid place-items-center w-9 h-9 rounded-lg bg-cantaloupe/15 text-cantaloupe"><i data-lucide="chart-no-axes-combined" class="w-4 h-4"></i></span>
+                                    <div><strong class="block text-sm text-white">Gestão</strong><span class="text-xs text-gray-400">Indicadores orientam as decisões</span></div>
+                                    <i data-lucide="arrow-down-right" class="w-4 h-4 text-gray-500 ml-auto"></i>
+                                </div>
+                                <div class="flex items-center gap-3 rounded-xl border border-white/8 bg-night/70 p-3.5">
+                                    <span class="grid place-items-center w-9 h-9 rounded-lg bg-electric/15 text-electric"><i data-lucide="megaphone" class="w-4 h-4"></i></span>
+                                    <div><strong class="block text-sm text-white">Presen&#231;a digital</strong><span class="text-xs text-gray-400">Indicadores orientam as decisões</span></div>
+                                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-gray-500 ml-auto"></i>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-gray-500 mt-5">O desenho das integrações depende dos objetivos e dos sistemas da empresa.</p>
+                        </div>
                     </div>
                 </div>
-                <div class="detail-visual business-visual">
-                    <img src="media/videos/automacao-empresa-poster.png" alt="Experiência digital e automação para empresas" loading="eager">
-                    <span class="visual-caption">TECNOLOGIA APLICADA AO NEGÓCIO</span>
-                </div>
+
+                <section class="mt-16" aria-labelledby="equipe-frentes-title">
+                    <div class="max-w-3xl mb-7">
+                        <span class="text-xs font-mono font-bold uppercase tracking-[.18em] text-cantaloupe">Nossa equipe, diferentes especialidades</span>
+                        <h2 id="equipe-frentes-title" class="text-3xl sm:text-4xl font-black text-white mt-3">Uma equipe. Diferentes especialidades. Um objetivo.</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <article class="glass-card p-6 rounded-2xl">
+                            <span class="grid place-items-center w-11 h-11 rounded-xl bg-cantaloupe/15 text-cantaloupe mb-5"><i data-lucide="bot" class="w-5 h-5"></i></span>
+                            <h3 class="text-lg font-extrabold text-white">Automação & atendimento</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed mt-3">Agentes e fluxos para responder, organizar pedidos e assumir tarefas repetitivas, com integrações definidas para cada operação.</p>
+                        </article>
+                        <article class="glass-card p-6 rounded-2xl">
+                            <span class="grid place-items-center w-11 h-11 rounded-xl bg-electric/15 text-electric mb-5"><i data-lucide="chart-no-axes-combined" class="w-5 h-5"></i></span>
+                            <h3 class="text-lg font-extrabold text-white">Faturamento & gestão</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed mt-3">Acompanhamento de vendas, custos e indicadores para encontrar gargalos e entender onde a operação está deixando oportunidades pelo caminho.</p>
+                        </article>
+                        <article class="glass-card p-6 rounded-2xl">
+                            <span class="grid place-items-center w-11 h-11 rounded-xl bg-electric/15 text-electric mb-5"><i data-lucide="cpu" class="w-5 h-5"></i></span>
+                            <h3 class="text-lg font-extrabold text-white">Produção & conteúdo</h3>
+                            <p class="text-sm text-gray-300 leading-relaxed mt-3">Filmagens, fotografia, edição, motion e formatos pensados para apresentar você ao público.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="como-trabalhamos" class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-4">
+                        <span class="text-xs font-mono font-bold uppercase tracking-[.18em] text-electric">O tempo de execução fica com a nossa equipe</span>
+                        <h2 class="text-3xl font-black text-white mt-3">Você traz a essência. Nós fazemos acontecer.</h2>
+                        <p class="text-sm text-gray-300 leading-relaxed mt-4">Nossa equipe organiza as etapas, coordena a produção e acompanha a evolução. Seu tempo é valioso: queremos que você participe do que realmente depende de você, enquanto cuidamos do trabalho especializado.</p>
+                    </div>
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <article class="glass-panel p-5 rounded-2xl border border-white/8">
+                            <span class="text-xs font-mono font-bold text-cantaloupe">01 / ENTENDER</span>
+                            <h3 class="text-base font-bold text-white mt-3">Mapeamos a rotina</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed mt-2">Conversamos com quem atende, vende e administra para identificar prioridades e gargalos.</p>
+                        </article>
+                        <article class="glass-panel p-5 rounded-2xl border border-white/8">
+                            <span class="text-xs font-mono font-bold text-electric">02 / PLANEJAR</span>
+                            <h3 class="text-base font-bold text-white mt-3">Definimos o próximo passo</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed mt-2">Organizamos escopo, canais, integrações e uma sequência viável para a equipe.</p>
+                        </article>
+                        <article class="glass-panel p-5 rounded-2xl border border-white/8">
+                            <span class="text-xs font-mono font-bold text-cantaloupe">03 / ACOMPANHAR</span>
+                            <h3 class="text-base font-bold text-white mt-3">Ajustamos com dados</h3>
+                            <p class="text-xs text-gray-400 leading-relaxed mt-2">Acompanhamos indicadores combinados e aprimoramos os fluxos conforme a operação evolui.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="mt-14 glass-panel p-6 sm:p-9 rounded-3xl border border-cantaloupe/30 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="max-w-3xl">
+                        <span class="text-xs font-mono font-bold uppercase tracking-[.16em] text-cantaloupe">Resultado com contexto</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white mt-2">Menos retrabalho. Mais espaço para crescer.</h2>
+                        <p class="text-sm text-gray-300 leading-relaxed mt-3">O objetivo é reduzir desperdícios e custos desnecessários, melhorar a visibilidade sobre a operação e apoiar o aumento das vendas e do lucro. Os resultados dependem do cenário, do escopo e da execução de cada empresa.</p>
+                    </div>
+                    <a href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Quero%20conversar%20sobre%20como%20a%20Foco%20Digital%20pode%20se%20integrar%20%C3%A0%20equipe%20da%20minha%20empresa."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex shrink-0 items-center justify-center gap-2 bg-cantaloupe hover:bg-orange-600 text-night font-black px-6 py-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors">
+                        <span>Quero uma equipe conectada</span><i data-lucide="message-circle" class="w-4 h-4"></i>
+                    </a>
+                </section>
             </section>
-            <section class="business-solutions">
-                <div class="section-heading"><span class="section-overline">O QUE PODEMOS CONSTRUIR JUNTOS</span><h2>Soluções que se conectam<br><em>à realidade da sua empresa.</em></h2><p>Começamos pelo desafio. A tecnologia e a equipe certas vêm depois.</p></div>
-                <div class="solution-editorial">
-                    <article class="solution-feature"><span>01 / INTELIGÊNCIA ARTIFICIAL</span><h3>Automatize o que consome tempo.</h3><p>Agentes de IA, atendimento inteligente, integrações e fluxos que reduzem tarefas repetitivas e ajudam sua equipe a trabalhar com mais consistência.</p><a target="_blank" rel="noopener noreferrer" href="https://wa.me/5535998444212?text=Quero%20entender%20as%20solu%C3%A7%C3%B5es%20de%20IA%20para%20minha%20empresa.">Conversar sobre IA <i data-lucide="arrow-up-right"></i></a></article>
-                    <article><span>02 / DESENVOLVIMENTO DIGITAL</span><h3>Tenha ferramentas que trabalham do seu jeito.</h3><p>Sites, landing pages, sistemas web, painéis e experiências digitais desenhados conforme os objetivos e os processos do negócio.</p><a target="_blank" rel="noopener noreferrer" href="https://wa.me/5535998444212?text=Quero%20conversar%20sobre%20desenvolvimento%20digital%20para%20minha%20empresa.">Falar sobre desenvolvimento <i data-lucide="arrow-up-right"></i></a></article>
-                    <article><span>03 / AUDIOVISUAL E COMUNICAÇÃO</span><h3>Mostre o valor do que sua empresa faz.</h3><p>Filmes institucionais, fotografia, vídeos de produto, campanhas e conteúdo profissional para apresentar sua empresa com clareza e personalidade.</p><a onclick="switchView('audiovisual')" href="javascript:void(0)">Conhecer o estúdio <i data-lucide="arrow-up-right"></i></a></article>
-                    <article><span>04 / PRESENÇA DIGITAL</span><h3>Construa uma marca que inspira confiança.</h3><p>Estratégia de comunicação, posicionamento, conteúdo e gestão de canais para aproximar a empresa das pessoas certas.</p><a target="_blank" rel="noopener noreferrer" href="https://wa.me/5535998444212?text=Quero%20fortalecer%20a%20presen%C3%A7a%20digital%20da%20minha%20empresa.">Fortalecer minha marca <i data-lucide="arrow-up-right"></i></a></article>
-                </div>
-            </section>
-            <section class="team-section">
-                <div class="team-heading"><span class="section-overline">UMA EQUIPE MULTIDISCIPLINAR</span><h2>Você não precisa coordenar<br><em>cinco fornecedores.</em></h2><p>Estratégia, criação, audiovisual e tecnologia trabalhando com o mesmo objetivo, sob uma coordenação única.</p></div>
-                <div class="team-roles"><div><b>01</b><strong>Estratégia</strong><span>Diagnóstico, direção e planejamento.</span></div><div><b>02</b><strong>Criação</strong><span>Design, conteúdo e comunicação.</span></div><div><b>03</b><strong>Audiovisual</strong><span>Roteiro, gravação, fotografia e edição.</span></div><div><b>04</b><strong>Tecnologia</strong><span>Desenvolvimento, IA e integrações.</span></div></div>
-            </section>
-            <section class="business-process"><span class="section-overline">COMO TRABALHAMOS</span><h2>Clareza antes de começar.<br><em>Execução com acompanhamento.</em></h2><div class="process-steps"><article><b>01</b><h3>Entender</h3><p>Ouvimos sua equipe e mapeamos o cenário, as prioridades e os gargalos.</p></article><article><b>02</b><h3>Desenhar</h3><p>Definimos escopo, entregáveis, etapas e a solução adequada ao contexto.</p></article><article><b>03</b><h3>Executar</h3><p>Nossa equipe desenvolve, produz, implementa e mantém você informado.</p></article><article><b>04</b><h3>Evoluir</h3><p>Acompanhamos o que foi combinado e ajustamos conforme os resultados.</p></article></div></section>
-            <section class="detail-cta"><span class="section-overline">CONTE SOBRE O SEU DESAFIO</span><h2>Vamos encontrar a solução<br><em>certa para o seu negócio.</em></h2><a class="button-primary" target="_blank" rel="noopener noreferrer" href="https://wa.me/5535998444212?text=Ol%C3%A1!%20Quero%20agendar%20uma%20conversa%20sobre%20minha%20empresa.">Agendar uma conversa <i data-lucide="arrow-up-right"></i></a></section>
-        </div>    </main>
+        </div>
+    </main>
 
     <!-- FOOTER DA AGÊNCIA COM TELEFONE E INFORMAÇÕES -->
     <dialog id="showreelDialog" class="showreel-dialog" aria-modal="true" aria-labelledby="showreelDialogTitle">
@@ -1782,7 +1887,7 @@
         }
 
         // TROCA DE VISÕES COM CORTINA, COMO UMA APRESENTAÇÃO.
-        const viewSequence = ['home', 'social', 'equipe', 'audiovisual'];
+        const viewSequence = ['home', 'social', 'audiovisual', 'marketing', 'equipe'];
         let viewTransitionLocked = false;
 
         async function switchView(viewName, { scrollDirection = null } = {}) {
